@@ -1,0 +1,4214 @@
+openapi: 3.0.3
+info:
+  title: Vast.ai Cloud, Serverless & Portal REST API (Reverse Engineered)
+  version: 1.0.0
+  description: >
+    Especificación OpenAPI 3.0 completa reconstruida mediante ingeniería inversa
+    del tráfico de red (`docs/endpoints_completos.json`) y el análisis estático de los
+    129 módulos JavaScript del frontend (`docs/rutas_extraidas_js.txt` y `docs/arquitectura_general.md`).
+    Cubre los endpoints de la consola principal (`cloud.vast.ai/api/v0` y `/api/v1`),
+    el plano de control Serverless/Autoscaler (`run.vast.ai`) y las rutas de servidor
+    del portal público (`vast.ai/api`).
+servers:
+  - url: https://cloud.vast.ai
+    description: Servidor principal de la consola Cloud y Core API (v0 / v1)
+  - url: https://console.vast.ai
+    description: Alias legacy de la consola Cloud
+  - url: https://run.vast.ai
+    description: Plano de control en tiempo real para Serverless y Autogroups
+  - url: https://vast.ai
+    description: Portal público y Next.js API Routes
+
+tags:
+  - name: Auth & Session
+    description: Autenticación, sesión actual, API Keys, sesiones y llaves SSH globales.
+  - name: Two-Factor Auth (2FA)
+    description: Gestión y verificación de segundo factor (SMS, Email, TOTP y códigos de respaldo).
+  - name: OAuth
+    description: Autenticación federada y vinculación de cuentas (GitHub, Google, Discord).
+  - name: Marketplace & Bundles
+    description: Búsqueda de ofertas de GPUs, catálogo de hardware y biblioteca de modelos.
+  - name: Instances & Volumes
+    description: Alquiler, control de ciclo de vida, SSH, logs, archivos, transferencias y volúmenes.
+  - name: Templates & Docker
+    description: Creación, búsqueda y validación de plantillas y registros Docker.
+  - name: Serverless & Autogroups
+    description: Endpoints Serverless, grupos de autocalado y métricas en run.vast.ai.
+  - name: Machines & Hosting
+    description: Administración de servidores de hosts, precios ask/bid, mantenimientos, reportes y SLA.
+  - name: Billing & Stripe
+    description: Facturas, créditos, métodos de pago, Stripe, Crypto.com, BitPay y Stripe Connect payouts.
+  - name: Teams & RBAC
+    description: Gestión de equipos, miembros, invitaciones, roles, permisos y saldos.
+  - name: Account, Secrets & Cloud
+    description: Perfil de usuario, auditoría, bóveda de secretos y conectores multi-nube.
+  - name: Telemetry, Support & Portal
+    description: Crisp Identity, tokens de telemetría, reportes CSP, HubSpot, Mailchimp y portal público.
+
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: 64-char Hex API Key
+      description: >
+        Clave de API hexadecimal de 64 caracteres (`currentApiKey`) enviada en el header
+        `Authorization: Bearer <token>`.
+    CookieAuth:
+      type: apiKey
+      in: cookie
+      name: auth_tkt
+      description: Cookie de sesión autenticada (`auth_tkt`) utilizada en el arranque con `credentials: include`.
+
+  parameters:
+    IdPathParam:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+      description: Identificador numérico del recurso.
+    UserIdPathParam:
+      name: userId
+      in: path
+      required: true
+      schema:
+        type: string
+      description: ID numérico del usuario (o `'current'` / `'undefined'` en vistas no autenticadas).
+    AutoscalerInstanceQuery:
+      name: autoscaler_instance
+      in: query
+      required: false
+      schema:
+        type: string
+        default: prod
+      description: Entorno del autoscaler (por defecto `prod`).
+
+  schemas:
+    StandardResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        msg:
+          type: string
+        error:
+          type: string
+
+    ErrorResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: false
+        error:
+          type: string
+          example: auth_error
+        msg:
+          type: string
+          example: Invalid user key
+        retry_after:
+          type: number
+        limit:
+          type: integer
+        remaining:
+          type: integer
+
+    UserProfile:
+      type: object
+      properties:
+        id:
+          type: integer
+        username:
+          type: string
+        email:
+          type: string
+        api_key:
+          type: string
+        credit:
+          type: number
+        balance:
+          type: number
+        total_spend:
+          type: number
+        email_verified:
+          type: boolean
+        has_billing:
+          type: boolean
+        has_payout:
+          type: boolean
+        is_admin:
+          type: boolean
+        is_team:
+          type: boolean
+        host_only:
+          type: boolean
+        host_agreement_accepted:
+          type: boolean
+        must_change_password:
+          type: boolean
+        rights:
+          type: object
+          additionalProperties: true
+
+    BundleOffer:
+      type: object
+      description: Objeto de oferta de hardware GPU (contiene hasta 100 atributos).
+      properties:
+        id:
+          type: integer
+        ask_contract_id:
+          type: integer
+        bundle_id:
+          type: integer
+        machine_id:
+          type: integer
+        host_id:
+          type: integer
+        gpu_name:
+          type: string
+          example: RTX 3090
+        num_gpus:
+          type: integer
+          example: 1
+        gpu_ram:
+          type: integer
+          example: 24576
+        gpu_total_ram:
+          type: integer
+          example: 24576
+        gpu_arch:
+          type: string
+          example: nvidia
+        compute_cap:
+          type: integer
+          example: 860
+        cuda_max_good:
+          type: number
+          example: 12.4
+        driver_version:
+          type: string
+        cpu_arch:
+          type: string
+          example: amd64
+        cpu_name:
+          type: string
+        cpu_cores:
+          type: integer
+        cpu_cores_effective:
+          type: number
+        cpu_ram:
+          type: integer
+        disk_space:
+          type: number
+        disk_bw:
+          type: number
+        inet_up:
+          type: number
+        inet_down:
+          type: number
+        inet_up_cost:
+          type: number
+        inet_down_cost:
+          type: number
+        storage_cost:
+          type: number
+        storage_total_cost:
+          type: number
+        dph_base:
+          type: number
+        dph_total:
+          type: number
+          example: 0.1793
+        min_bid:
+          type: number
+        reliability2:
+          type: number
+          example: 0.9872
+        verified:
+          type: boolean
+        verification:
+          type: string
+          example: verified
+        rentable:
+          type: boolean
+        rented:
+          type: boolean
+        score:
+          type: number
+        dlperf:
+          type: number
+        dlperf_per_dphtotal:
+          type: number
+        total_flops:
+          type: number
+        geolocation:
+          type: string
+        direct_port_count:
+          type: integer
+        duration:
+          type: number
+
+    TemplateObject:
+      type: object
+      properties:
+        id:
+          type: integer
+        hash_id:
+          type: string
+        name:
+          type: string
+        image:
+          type: string
+          example: vastai/base-image
+        tag:
+          type: string
+          example: "@vastai-automatic-tag"
+        env:
+          type: string
+        onstart:
+          type: string
+        runtype:
+          type: string
+        recommended_disk_space:
+          type: number
+        recommended:
+          type: boolean
+        private:
+          type: boolean
+        autoscaler:
+          type: boolean
+        creator_id:
+          type: integer
+
+    CloudConnectionInput:
+      type: object
+      required:
+        - provider
+      properties:
+        provider:
+          type: string
+          enum: [b2, dropbox, drive, s3, hf]
+        type:
+          type: string
+        user_given_name:
+          type: string
+        key_id:
+          type: string
+        application_key:
+          type: string
+        access_key:
+          type: string
+        secret_access_key:
+          type: string
+        namespace:
+          type: string
+        code:
+          type: string
+        state:
+          type: string
+
+paths:
+  # ============================================================================
+  # 1. AUTH & SESSION
+  # ============================================================================
+  /api/v0/users/current/:
+    get:
+      tags: [Auth & Session]
+      summary: Obtiene el usuario de la sesión activa
+      security:
+        - CookieAuth: []
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Perfil del usuario autenticado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProfile"
+        "403":
+          description: Sin sesión activa o clave inválida
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+    put:
+      tags: [Auth & Session]
+      summary: Inicia sesión con usuario, contraseña y token reCAPTCHA
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, password, captcha]
+              properties:
+                username:
+                  type: string
+                password:
+                  type: string
+                captcha:
+                  type: string
+      responses:
+        "200":
+          description: Sesión iniciada o desafío 2FA requerido (`msg = "2fa_required"`)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProfile"
+    delete:
+      tags: [Auth & Session]
+      summary: Cierra la sesión actual
+      security:
+        - BearerAuth: []
+        - CookieAuth: []
+      responses:
+        "200":
+          description: Sesión cerrada correctamente
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardResponse"
+
+  /api/v0/users/root/:
+    get:
+      tags: [Auth & Session]
+      summary: Obtiene el usuario físico raíz (invariante ante cambio a contexto Team)
+      security:
+        - CookieAuth: []
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Perfil del usuario raíz
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProfile"
+
+  /api/v0/users/:
+    post:
+      tags: [Auth & Session]
+      summary: Registra una nueva cuenta de usuario o host
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, username, password, captcha]
+              properties:
+                email:
+                  type: string
+                username:
+                  type: string
+                password:
+                  type: string
+                ssh_key:
+                  type: string
+                  nullable: true
+                captcha:
+                  type: string
+                promo:
+                  type: string
+                host_only:
+                  type: boolean
+                gclid:
+                  type: string
+                rdt_cid:
+                  type: string
+                twclid:
+                  type: string
+                li_fat_id:
+                  type: string
+                fbclid:
+                  type: string
+                referrer:
+                  type: string
+                utm_source:
+                  type: string
+                utm_medium:
+                  type: string
+                utm_campaign:
+                  type: string
+                utm_term:
+                  type: string
+                utm_content:
+                  type: string
+                landing_page:
+                  type: string
+                external:
+                  type: integer
+      responses:
+        "200":
+          description: Cuenta creada
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProfile"
+    put:
+      tags: [Account, Secrets & Cloud]
+      summary: Actualiza preferencias o atributos de la cuenta actual
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        "200":
+          description: Usuario actualizado
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StandardResponse"
+
+  /api/v0/auth/apikeys/:
+    get:
+      tags: [Auth & Session]
+      summary: Lista las API Keys del usuario
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Lista de API Keys
+    post:
+      tags: [Auth & Session]
+      summary: Crea una nueva API Key con permisos opcionales
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name]
+              properties:
+                name:
+                  type: string
+                permissions:
+                  type: object
+                  additionalProperties: true
+      responses:
+        "200":
+          description: API Key creada
+
+  /api/v0/auth/apikeys/{id}/:
+    delete:
+      tags: [Auth & Session]
+      summary: Elimina una API Key por ID
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdPathParam"
+      responses:
+        "200":
+          description: API Key eliminada
+
+  /api/v0/auth/machine_key/:
+    get:
+      tags: [Auth & Session]
+      summary: Obtiene la clave de API para máquinas host del usuario
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Machine API key devuelta
+
+  /api/v0/auth/sessions/:
+    get:
+      tags: [Auth & Session]
+      summary: Lista las sesiones activas de la cuenta
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Lista de sesiones
+
+  /api/v0/auth/sessions:
+    delete:
+      tags: [Auth & Session]
+      summary: Cierra una sesión específica o todas las sesiones activas
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                key_id:
+                  type: integer
+                key:
+                  type: string
+                all:
+                  type: boolean
+      responses:
+        "200":
+          description: Sesiones revocadas
+
+  /api/v0/commands/reset_apikey/:
+    put:
+      tags: [Auth & Session]
+      summary: Resetea una API Key de usuario
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                admin_session:
+                  type: boolean
+                reset_key:
+                  type: string
+      responses:
+        "200":
+          description: API Key reseteada
+
+  /api/v0/ssh/:
+    get:
+      tags: [Auth & Session]
+      summary: Lista las llaves SSH públicas registradas en la cuenta
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Lista de llaves SSH
+    post:
+      tags: [Auth & Session]
+      summary: Agrega una nueva llave pública SSH a la cuenta
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [ssh_key]
+              properties:
+                ssh_key:
+                  type: string
+      responses:
+        "200":
+          description: Llave SSH creada
+
+  /api/v0/ssh/{id}/:
+    put:
+      tags: [Auth & Session]
+      summary: Actualiza una llave SSH global existente
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdPathParam"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                id:
+                  type: integer
+                ssh_key:
+                  type: string
+      responses:
+        "200":
+          description: Llave SSH actualizada
+    delete:
+      tags: [Auth & Session]
+      summary: Elimina una llave SSH global de la cuenta
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdPathParam"
+      responses:
+        "200":
+          description: Llave SSH eliminada
+
+  # ============================================================================
+  # 2. TWO-FACTOR AUTH (2FA)
+  # ============================================================================
+  /api/v0/tfa/:
+    post:
+      tags: [Two-Factor Auth (2FA)]
+      summary: Verifica un código 2FA durante el inicio de sesión
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [secret]
+              properties:
+                code:
+                  type: string
+                secret:
+                  type: string
+                backup_code:
+                  type: string
+      responses:
+        "200":
+          description: Sesión autenticada tras verificar 2FA
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProfile"
+    delete:
+      tags: [Two-Factor Auth (2FA)]
+      summary: Elimina un método 2FA o desactiva 2FA en la cuenta
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                target_id:
+                  type: integer
+                tfa_method_id:
+                  type: integer
+                tfa_method:
+                  type: string
+                code:
+                  type: string
+                secret:
+                  type: string
+                backup_code:
+                  type: string
+      responses:
+        "200":
+          description: Método 2FA eliminado
+
+  /api/v0/tfa/status/:
+    get:
+      tags: [Two-Factor Auth (2FA)]
+      summary: Consulta el estado y métodos 2FA configurados
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Estado 2FA devuelto
+
+  /api/v0/tfa/sms/:
+    post:
+      tags: [Two-Factor Auth (2FA)]
+      summary: Envía código de verificación 2FA por SMS
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                phone_number:
+                  type: string
+                tfa_method_id:
+                  type: integer
+                secret:
+                  type: string
+      responses:
+        "200":
+          description: SMS enviado
+
+  /api/v0/tfa/sms/resend/:
+    post:
+      tags: [Two-Factor Auth (2FA)]
+      summary: Reenvía código 2FA por SMS
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                secret:
+                  type: string
+                phone_number:
+                  type: string
+                tfa_method_id:
+                  type: integer
+      responses:
+        "200":
+          description: SMS reenviado
+
+  /api/v0/tfa/email/:
+    post:
+      tags: [Two-Factor Auth (2FA)]
+      summary: Envía o verifica código 2FA por correo electrónico
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                secret:
+                  type: string
+                code:
+                  type: string
+      responses:
+        "200":
+          description: Código procesado
+
+  /api/v0/tfa/totp-setup/:
+    post:
+      tags: [Two-Factor Auth (2FA)]
+      summary: Inicia la configuración de un autenticador TOTP
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Secreto TOTP y URI generados
+
+  /api/v0/tfa/confirm-new/:
+    post:
+      tags: [Two-Factor Auth (2FA)]
+      summary: Confirma y activa un nuevo método 2FA
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [code, secret]
+              properties:
+                code:
+                  type: string
+                secret:
+                  type: string
+                phone_number:
+                  type: string
+                tfa_method:
+                  type: string
+                label:
+                  type: string
+      responses:
+        "200":
+          description: Nuevo método 2FA confirmado
+
+  /api/v0/tfa/authorize-new-method/:
+    post:
+      tags: [Two-Factor Auth (2FA)]
+      summary: Solicita autorización para agregar un nuevo factor 2FA
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        "200":
+          description: Desafío de autorización iniciado
+    put:
+      tags: [Two-Factor Auth (2FA)]
+      summary: Confirma autorización para agregar un nuevo factor 2FA
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        "200":
+          description: Autorización concedida
+
+  /api/v0/tfa/update/:
+    put:
+      tags: [Two-Factor Auth (2FA)]
+      summary: Actualiza un método 2FA existente
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [tfa_method_id]
+              properties:
+                tfa_method_id:
+                  type: integer
+                label:
+                  type: string
+      responses:
+        "200":
+          description: Método 2FA actualizado
+
+  /api/v0/tfa/regen-backup-codes/:
+    put:
+      tags: [Two-Factor Auth (2FA)]
+      summary: Regenera los códigos de respaldo 2FA
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                tfa_method_id:
+                  type: integer
+                tfa_method:
+                  type: string
+                code:
+                  type: string
+                secret:
+                  type: string
+                backup_code:
+                  type: string
+      responses:
+        "200":
+          description: Nuevos códigos de respaldo generados
+
+  # ============================================================================
+  # 3. OAUTH
+  # ============================================================================
+  /api/v0/oauth/state:
+    get:
+      tags: [OAuth]
+      summary: Obtiene un token state anti-CSRF para iniciar login OAuth
+      responses:
+        "200":
+          description: Estado CSRF generado
+
+  /api/v0/oauth/:
+    post:
+      tags: [OAuth]
+      summary: Completa el login o vinculación de cuenta vía OAuth
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                code:
+                  type: string
+                provider:
+                  type: string
+                state:
+                  type: string
+                link_token:
+                  type: string
+                password:
+                  type: string
+                captcha:
+                  type: string
+                host_only:
+                  type: boolean
+      responses:
+        "200":
+          description: Usuario autenticado o desafío requerido
+
+  /api/v0/oauth/{providerId}/:
+    get:
+      tags: [OAuth]
+      summary: Obtiene información de cuenta OAuth vinculada (ej. GitHub email)
+      parameters:
+        - name: providerId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Datos de identidad OAuth
+
+  /api/v0/oauth/start-discord-oauth/:
+    get:
+      tags: [OAuth]
+      summary: Inicia el flujo OAuth para conectar Discord
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Estado de inicio OAuth Discord
+
+  /api/v0/oauth/connect-discord/:
+    get:
+      tags: [OAuth]
+      summary: Vincula la cuenta de Discord mediante el código OAuth recibido
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: code
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: state
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Cuenta de Discord vinculada
+
+  /api/v0/oauth/disconnect-discord/:
+    get:
+      tags: [OAuth]
+      summary: Desvincula la cuenta de Discord del perfil de Vast.ai
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Cuenta de Discord desvinculada
+
+  # ============================================================================
+  # 4. MARKETPLACE & BUNDLES
+  # ============================================================================
+  /api/v0/bundles/:
+    get:
+      tags: [Marketplace & Bundles]
+      summary: Busca ofertas de alquiler de GPUs en el marketplace
+      parameters:
+        - name: q
+          in: query
+          required: true
+          description: >
+            Objeto JSON serializado con filtros DSL (`cpu_arch`, `disk_space`,
+            `allocated_storage`, `duration`, `rentable`, `verified`, `reliability2`,
+            `gpu_name`, `num_gpus`, `type`, `order`, `limit`, `resource_type`).
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Lista de ofertas disponibles
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  offers:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/BundleOffer"
+                  truncated:
+                    type: boolean
+
+  /api/v0/gpu_types/:
+    get:
+      tags: [Marketplace & Bundles]
+      summary: Lista todos los modelos de GPU registrados en la plataforma
+      parameters:
+        - name: status
+          in: query
+          required: false
+          schema:
+            type: string
+            example: active
+      responses:
+        "200":
+          description: Catálogo de tipos de GPU
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  count:
+                    type: integer
+                  gpu_types:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: true
+
+  /api/v0/model_library/:
+    get:
+      tags: [Marketplace & Bundles]
+      summary: Lista el catálogo de modelos de IA desplegables desde la consola
+      responses:
+        "200":
+          description: Lista de modelos
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  models:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: true
+
+  /api/v0/model_library/{slug}/:
+    get:
+      tags: [Marketplace & Bundles]
+      summary: Obtiene el detalle y configuración de playground de un modelo por slug
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Detalle del modelo
+
+  # ============================================================================
+  # 5. INSTANCES & VOLUMES
+  # ============================================================================
+  /api/v0/asks/{id}/:
+    put:
+      tags: [Instances & Volumes]
+      summary: Alquila una oferta (ask) y crea una nueva instancia
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdPathParam"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                client_id:
+                  type: string
+                  example: me
+                image:
+                  type: string
+                  example: vastai/base-image:@vastai-automatic-tag
+                disk:
+                  type: number
+                  example: 32
+                label:
+                  type: string
+                onstart:
+                  type: string
+                runtype:
+                  type: string
+                  enum: [ssh, jupyter, args]
+                env:
+                  type: object
+                  additionalProperties:
+                    type: string
+                template_id:
+                  type: integer
+                template_hash_id:
+                  type: string
+      responses:
+        "200":
+          description: Contrato de instancia creado (`new_contract`)
+
+  /api/v0/instances/:
+    get:
+      tags: [Instances & Volumes]
+      summary: Lista todas las instancias activas del usuario (API v0)
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Lista de instancias (`{instances: [...]}`)
+
+  /api/v1/instances/:
+    get:
+      tags: [Instances & Volumes]
+      summary: Lista instancias con soporte de paginación y filtrado por lotes de IDs (API v1)
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: select_filters
+          in: query
+          required: false
+          description: JSON serializado (ej. `{"id":{"in":[1,2,3]}}`)
+          schema:
+            type: string
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 200
+      responses:
+        "200":
+          description: Respuesta paginada (`{instances: [...], next_token: ...}`)
+
+  /api/v0/instances/count/:
+    get:
+      tags: [Instances & Volumes]
+      summary: Devuelve el número total de instancias del usuario
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Conteo de instancias (`{count: integer}`)
+
+  /api/v0/instances/filters/:
+    get:
+      tags: [Instances & Volumes]
+      summary: Obtiene facetas y filtros aplicables a las instancias del usuario
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Filtros disponibles
+
+  /api/v0/instances/{id}/:
+    get:
+      tags: [Instances & Volumes]
+      summary: Obtiene el estado de una instancia específica
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdPathParam"
+      responses:
+        "200":
+          description: Datos de la instancia
+    put:
+      tags: [Instances & Volumes]
+      summary: Cambia el estado de ejecución (`running`/`stopped`) o etiqueta (`label`) de una instancia
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdPathParam"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                state:
+                  type: string
+                  enum: [running, stopped]
+                label:
+                  type: string
+      responses:
+        "200":
+          description: Instancia actualizada
+    delete:
+      tags: [Instances & Volumes]
+      summary: Destruye una instancia y finaliza el contrato de alquiler
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdPathParam"
+      responses:
+        "200":
+          description: Instancia eliminada
+
+  /api/v0/instances/balance/{id}/:
+    get:
+      tags: [Instances & Volumes]
+      summary: Consulta el saldo y consumo financiero de una instancia
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdPathParam"
+      responses:
+        "200":
+          description: Balance de la instancia
+
+  /api/v0/instances/prepay/{id}/:
+    put:
+      tags: [Instances & Volumes]
+      summary: Realiza un prepago sobre una instancia para descuento por reserva
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdPathParam"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [amount]
+              properties:
+                amount:
+                  type: number
+      responses:
+        "200":
+          description: Prepago aplicado
+
+  /api/v0/instances/reboot/{id}/:
+    put:
+      tags: [Instances & Volumes]
+      summary: Reinicia una instancia activa
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdPathParam"
+      responses:
+        "200":
+          description: Reinicio iniciado
+
+  /api/v0/instances/recycle/{id}/:
+    put:
+      tags: [Instances & Volumes]
+      summary: Recicla (recrea desde cero) el contenedor de una instancia
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdPathParam"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                instance_id:
+                  type: integer
+      responses:
+        "200":
+          description: Instancia reciclada
+
+  /api/v0/instances/update_template/{id}/:
+    put:
+      tags: [Instances & Volumes]
+      summary: Actualiza la plantilla configurada en una instancia
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdPathParam"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                instance_id:
+                  type: integer
+                template_id:
+                  type: integer
+                template_hash_id:
+                  type: string
+                recycle:
+                  type: boolean
+      responses:
+        "200":
+          description: Plantilla de instancia actualizada
+
+  /api/v0/instances/request_logs/{id}/:
+    put:
+      tags: [Instances & Volumes]
+      summary: Solicita la subida de logs del contenedor o daemon de una instancia a S3
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdPathParam"
+        - name: daemon_logs
+          in: query
+          required: false
+          schema:
+            type: boolean
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                tail:
+                  type: integer
+                  example: 1000
+                daemon_logs:
+                  type: string
+                  example: "false"
+                filter:
+                  type: string
+      responses:
+        "200":
+          description: URL temporal de S3 generada para leer los logs
+
+  /api/v0/instances/{id}/ssh/:
+    get:
+      tags: [Instances & Volumes]
+      summary: Lista las llaves SSH autorizadas en una instancia
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdPathParam"
+      responses:
+        "200":
+          description: Llaves SSH de la instancia
+    post:
+      tags: [Instances & Volumes]
+      summary: Agrega una llave pública SSH a una instancia específica
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdPathParam"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [instance_id, ssh_key]
+              properties:
+                instance_id:
+                  type: integer
+                ssh_key:
+                  type: string
+      responses:
+        "200":
+          description: Llave SSH inyectada en la instancia
+
+  /api/v0/instances/ssh/{id}/:
+    put:
+      tags: [Instances & Volumes]
+      summary: Conecta/sincroniza llaves SSH con la instancia
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdPathParam"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                instance_id:
+                  type: integer
+      responses:
+        "200":
+          description: Llaves sincronizadas
+
+  /api/v0/instances/{id}/ssh/{sshKeyId}/:
+    delete:
+      tags: [Instances & Volumes]
+      summary: Elimina una llave SSH de una instancia
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdPathParam"
+        - name: sshKeyId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Llave SSH removida de la instancia
+
+  /api/v0/instances/{id}/directory-listings/:
+    post:
+      tags: [Instances & Volumes]
+      summary: Solicita listar el contenido de un directorio dentro de la instancia
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdPathParam"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [path]
+              properties:
+                path:
+                  type: string
+                dirs_only:
+                  type: boolean
+                  default: false
+      responses:
+        "200":
+          description: Solicitud de listado creada (`requestId`)
+
+  /api/v0/instances/{id}/directory-listings/{requestId}/:
+    get:
+      tags: [Instances & Volumes]
+      summary: Obtiene el resultado asíncrono de un listado de directorio de instancia
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdPathParam"
+        - name: requestId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Listado de archivos y carpetas devuelto
+
+  /api/v0/commands/rclone/:
+    post:
+      tags: [Instances & Volumes]
+      summary: Inicia transferencia de datos entre una instancia y una nube externa vía rclone
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                src:
+                  type: string
+                dst:
+                  type: string
+                instance_id:
+                  type: integer
+                selected:
+                  type: string
+                transfer:
+                  type: string
+      responses:
+        "200":
+          description: Tarea rclone iniciada
+    delete:
+      tags: [Instances & Volumes]
+      summary: Cancela una transferencia rclone en curso
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        "200":
+          description: Transferencia rclone cancelada
+
+  /api/v0/commands/copy_direct/:
+    put:
+      tags: [Instances & Volumes]
+      summary: Inicia copia directa (rsync) entre dos instancias o volúmenes
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [client_id, src_id, dst_id]
+              properties:
+                client_id:
+                  type: string
+                  example: me
+                src_id:
+                  type: string
+                dst_id:
+                  type: string
+                src_path:
+                  type: string
+                dst_path:
+                  type: string
+                client_context:
+                  type: object
+      responses:
+        "200":
+          description: Copia directa iniciada
+    delete:
+      tags: [Instances & Volumes]
+      summary: Cancela una copia directa en curso
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                client_id:
+                  type: string
+                  example: me
+                dst_id:
+                  type: string
+      responses:
+        "200":
+          description: Copia directa cancelada
+
+  /api/v0/commands/get_copy_size/:
+    post:
+      tags: [Instances & Volumes]
+      summary: Calcula el tamaño de la ruta de origen antes de una copia
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [client_id, src_id, src_path]
+              properties:
+                client_id:
+                  type: string
+                  example: me
+                src_id:
+                  type: string
+                src_path:
+                  type: string
+      responses:
+        "200":
+          description: Tamaño calculado
+
+  /api/v0/volumes/:
+    get:
+      tags: [Instances & Volumes]
+      summary: Lista los volúmenes de almacenamiento del usuario
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Lista de volúmenes
+    put:
+      tags: [Instances & Volumes]
+      summary: Crea o alquila un volumen local
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        "200":
+          description: Volumen local creado
+    post:
+      tags: [Instances & Volumes]
+      summary: Publica una oferta de volumen local
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        "200":
+          description: Oferta de volumen creada
+    delete:
+      tags: [Instances & Volumes]
+      summary: Elimina un volumen de almacenamiento
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        "200":
+          description: Volumen eliminado
+
+  /api/v0/network_volumes/:
+    put:
+      tags: [Instances & Volumes]
+      summary: Crea un volumen de red compartido (Network Volume)
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        "200":
+          description: Volumen de red creado
+
+  /api/v0/network_volumes/search/:
+    post:
+      tags: [Instances & Volumes]
+      summary: Busca ofertas disponibles de volúmenes de red
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        "200":
+          description: Ofertas de volúmenes de red
+
+  # ============================================================================
+  # 6. TEMPLATES & DOCKER
+  # ============================================================================
+  /api/v1/template/:
+    get:
+      tags: [Templates & Docker]
+      summary: Busca plantillas paginadas con filtros estructurados (API v1)
+      parameters:
+        - name: order_by
+          in: query
+          required: false
+          schema:
+            type: string
+            example: '[{"col":"sort_order","dir":"asc"}]'
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            example: 60
+        - name: select_filters
+          in: query
+          required: false
+          schema:
+            type: string
+            example: '{"recommended":{"eq":true},"private":{"eq":false}}'
+        - name: category
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: after_token
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Lista paginada de plantillas
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  templates_found:
+                    type: integer
+                  templates:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/TemplateObject"
+                  next_token:
+                    type: string
+                    nullable: true
+    put:
+      tags: [Templates & Docker]
+      summary: Guarda o actualiza una plantilla existente (API v1)
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TemplateObject"
+      responses:
+        "200":
+          description: Plantilla guardada
+
+  /api/v0/template/:
+    get:
+      tags: [Templates & Docker]
+      summary: Consulta una plantilla por query/hash (API v0)
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: query
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: select_filters
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Datos de plantilla
+    post:
+      tags: [Templates & Docker]
+      summary: Crea una nueva plantilla Docker
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TemplateObject"
+      responses:
+        "200":
+          description: Plantilla creada
+    delete:
+      tags: [Templates & Docker]
+      summary: Elimina una plantilla por ID
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [template_id]
+              properties:
+                template_id:
+                  type: integer
+      responses:
+        "200":
+          description: Plantilla eliminada
+
+  /api/v0/template/params:
+    get:
+      tags: [Templates & Docker]
+      summary: Obtiene metadatos y parámetros válidos para configuración de plantillas
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Parámetros de plantilla
+
+  /api/v0/users/{userId}/templates/referral/:
+    get:
+      tags: [Templates & Docker]
+      summary: Obtiene plantillas referidas, populares, recomendadas y de autoscaler
+      parameters:
+        - $ref: "#/components/parameters/UserIdPathParam"
+        - name: hash_id
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Colecciones de plantillas devueltas
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  templates:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/TemplateObject"
+                  referral_templates:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/TemplateObject"
+                  popular:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/TemplateObject"
+                  recommended:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/TemplateObject"
+                  autoscaler:
+                    type: array
+                    items:
+                      $ref: "#/components/schemas/TemplateObject"
+        "429":
+          description: Rate limit excedido
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /api/v0/users/{userId}/templates/popular/:
+    get:
+      tags: [Templates & Docker]
+      summary: Busca plantillas populares por texto
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/UserIdPathParam"
+        - name: query
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Resultados de plantillas populares
+
+  /api/v0/users/{userId}/templates/autoscaler/:
+    get:
+      tags: [Templates & Docker]
+      summary: Lista plantillas compatibles con Autoscaler
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/UserIdPathParam"
+      responses:
+        "200":
+          description: Plantillas de autoscaler
+
+  /api/v0/users/{userId}/templates/null/:
+    get:
+      tags: [Templates & Docker]
+      summary: Obtiene las plantillas públicas generales
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/UserIdPathParam"
+      responses:
+        "200":
+          description: Plantillas públicas
+
+  /api/v0/users/{userId}/created-templates/:
+    get:
+      tags: [Templates & Docker]
+      summary: Lista las plantillas creadas por el usuario
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/UserIdPathParam"
+      responses:
+        "200":
+          description: Plantillas del usuario
+
+  /api/v0/users/{userId}/templates/{hashId}/:
+    get:
+      tags: [Templates & Docker]
+      summary: Obtiene una plantilla específica por su hash_id
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/UserIdPathParam"
+        - name: hashId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Detalle de la plantilla
+
+  /api/v0/users/{userId}/templates/:
+    post:
+      tags: [Templates & Docker]
+      summary: Crea o actualiza plantillas en el perfil del usuario
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/UserIdPathParam"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                templates:
+                  type: array
+                  items:
+                    $ref: "#/components/schemas/TemplateObject"
+                is_an_edit:
+                  type: boolean
+                readme:
+                  type: string
+                referral_template_id:
+                  type: integer
+      responses:
+        "200":
+          description: Plantilla guardada en el usuario
+    delete:
+      tags: [Templates & Docker]
+      summary: Elimina una plantilla del perfil del usuario
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/UserIdPathParam"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [template_id]
+              properties:
+                template_id:
+                  type: integer
+      responses:
+        "200":
+          description: Plantilla eliminada
+
+  /api/v0/users/{userId}/template/:
+    post:
+      tags: [Templates & Docker]
+      summary: Guarda una plantilla existente en la cuenta del usuario
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/UserIdPathParam"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [template_id]
+              properties:
+                template_id:
+                  type: integer
+      responses:
+        "200":
+          description: Plantilla vinculada al usuario
+
+  /api/v0/docker/tags/:
+    get:
+      tags: [Templates & Docker]
+      summary: Consulta los tags disponibles de un repositorio en Docker Hub
+      parameters:
+        - name: repo
+          in: query
+          required: true
+          schema:
+            type: string
+            example: vastai/base-image
+      responses:
+        "200":
+          description: Lista de tags de la imagen Docker
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    id:
+                      type: integer
+                    name:
+                      type: string
+                    full_size:
+                      type: integer
+                    last_updated:
+                      type: string
+                    last_updater_username:
+                      type: string
+                    repository:
+                      type: integer
+                    v2:
+                      type: boolean
+                    tag_status:
+                      type: string
+                    tag_last_pulled:
+                      type: string
+                    images:
+                      type: array
+                      items:
+                        type: object
+
+  /api/v1/templates/fetch-tags/:
+    post:
+      tags: [Templates & Docker]
+      summary: Obtiene tags de una imagen Docker desde registros públicos o privados
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [image, server]
+              properties:
+                image:
+                  type: string
+                server:
+                  type: string
+                username:
+                  type: string
+                token:
+                  type: string
+                template_id:
+                  type: integer
+      responses:
+        "200":
+          description: Tags obtenidos del registro
+
+  /api/v1/templates/validate-auth/:
+    post:
+      tags: [Templates & Docker]
+      summary: Valida credenciales de autenticación contra un registro Docker privado
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [server, username, token]
+              properties:
+                server:
+                  type: string
+                username:
+                  type: string
+                token:
+                  type: string
+      responses:
+        "200":
+          description: Credenciales verificadas
+
+  # ============================================================================
+  # 7. SERVERLESS & AUTOGROUPS (cloud.vast.ai + run.vast.ai)
+  # ============================================================================
+  /api/v0/autojobs/:
+    get:
+      tags: [Serverless & Autogroups]
+      summary: Lista los grupos de autocalado (Autogroups) del usuario
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/AutoscalerInstanceQuery"
+      responses:
+        "200":
+          description: Lista de Autogroups
+    post:
+      tags: [Serverless & Autogroups]
+      summary: Crea un nuevo grupo de autocalado (Autogroup)
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/AutoscalerInstanceQuery"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        "200":
+          description: Autogroup creado
+
+  /api/v0/autojobs/{id}/:
+    put:
+      tags: [Serverless & Autogroups]
+      summary: Actualiza la configuración de un Autogroup
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdPathParam"
+        - $ref: "#/components/parameters/AutoscalerInstanceQuery"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        "200":
+          description: Autogroup actualizado
+    delete:
+      tags: [Serverless & Autogroups]
+      summary: Elimina un Autogroup
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdPathParam"
+        - $ref: "#/components/parameters/AutoscalerInstanceQuery"
+      responses:
+        "200":
+          description: Autogroup eliminado
+
+  /api/v0/endptjobs/:
+    get:
+      tags: [Serverless & Autogroups]
+      summary: Lista los endpoints Serverless del usuario
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/AutoscalerInstanceQuery"
+      responses:
+        "200":
+          description: Lista de endpoints Serverless
+    post:
+      tags: [Serverless & Autogroups]
+      summary: Crea un nuevo endpoint Serverless
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/AutoscalerInstanceQuery"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        "200":
+          description: Endpoint Serverless creado
+
+  /api/v0/endptjobs/{id}/:
+    put:
+      tags: [Serverless & Autogroups]
+      summary: Modifica un endpoint Serverless existente
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdPathParam"
+        - $ref: "#/components/parameters/AutoscalerInstanceQuery"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        "200":
+          description: Endpoint Serverless actualizado
+    delete:
+      tags: [Serverless & Autogroups]
+      summary: Elimina un endpoint Serverless
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdPathParam"
+        - $ref: "#/components/parameters/AutoscalerInstanceQuery"
+      responses:
+        "200":
+          description: Endpoint Serverless eliminado
+
+  /api/v0/serverless/metrics/:
+    post:
+      tags: [Serverless & Autogroups]
+      summary: Consulta series temporales de métricas y costos Serverless
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [start_date, end_date, step, type, metrics, resource_id]
+              properties:
+                start_date:
+                  type: number
+                end_date:
+                  type: number
+                step:
+                  type: number
+                type:
+                  type: string
+                metrics:
+                  type: array
+                  items:
+                    type: string
+                resource_id:
+                  type: integer
+      responses:
+        "200":
+          description: Series temporales (`{results: {cost: [...]}}`)
+
+  /api/v0/serverless/price_estimate/:
+    get:
+      tags: [Serverless & Autogroups]
+      summary: Calcula una estimación de precio para un despliegue Serverless
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Estimación de costos Serverless
+
+  /get_autogroup_stats/:
+    post:
+      tags: [Serverless & Autogroups]
+      summary: Obtiene estadísticas de rendimiento de un Autogroup (servidor run.vast.ai)
+      servers:
+        - url: https://run.vast.ai
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, api_key]
+              properties:
+                id:
+                  type: integer
+                api_key:
+                  type: string
+                t1:
+                  type: number
+                t2:
+                  type: number
+                max_elements:
+                  type: integer
+                  default: 1000
+                metric_name:
+                  type: string
+      responses:
+        "200":
+          description: Estadísticas del Autogroup
+
+  /get_autogroup_logs/:
+    post:
+      tags: [Serverless & Autogroups]
+      summary: Obtiene los logs recientes de un Autogroup (servidor run.vast.ai)
+      servers:
+        - url: https://run.vast.ai
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, api_key]
+              properties:
+                id:
+                  type: integer
+                api_key:
+                  type: string
+                tail:
+                  type: integer
+                  default: 10000
+      responses:
+        "200":
+          description: Logs del Autogroup
+
+  /get_autogroup_workers/:
+    post:
+      tags: [Serverless & Autogroups]
+      summary: Lista los workers activos de un Autogroup (servidor run.vast.ai)
+      servers:
+        - url: https://run.vast.ai
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, api_key]
+              properties:
+                id:
+                  type: integer
+                api_key:
+                  type: string
+      responses:
+        "200":
+          description: Lista de workers del Autogroup
+
+  /update_workers/:
+    post:
+      tags: [Serverless & Autogroups]
+      summary: Inicia o cancela la actualización de workers de un Autogroup (run.vast.ai)
+      servers:
+        - url: https://run.vast.ai
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [workergroup_id, api_key]
+              properties:
+                workergroup_id:
+                  type: integer
+                api_key:
+                  type: string
+                cancel_update:
+                  type: boolean
+                  default: false
+      responses:
+        "200":
+          description: Operación de actualización de workers procesada
+
+  /get_endpoint_stats/:
+    post:
+      tags: [Serverless & Autogroups]
+      summary: Obtiene estadísticas de un endpoint Serverless (servidor run.vast.ai)
+      servers:
+        - url: https://run.vast.ai
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, api_key]
+              properties:
+                id:
+                  type: integer
+                endpoint:
+                  type: string
+                api_key:
+                  type: string
+                t1:
+                  type: number
+                t2:
+                  type: number
+                max_elements:
+                  type: integer
+                  default: 1000
+                metric_name:
+                  type: string
+      responses:
+        "200":
+          description: Estadísticas del endpoint
+
+  /get_endpoint_workers/:
+    post:
+      tags: [Serverless & Autogroups]
+      summary: Lista los workers de un endpoint Serverless (servidor run.vast.ai)
+      servers:
+        - url: https://run.vast.ai
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, api_key]
+              properties:
+                id:
+                  type: integer
+                api_key:
+                  type: string
+      responses:
+        "200":
+          description: Workers del endpoint
+
+  /get_endpoint_logs/:
+    post:
+      tags: [Serverless & Autogroups]
+      summary: Obtiene los logs de un endpoint Serverless (servidor run.vast.ai)
+      servers:
+        - url: https://run.vast.ai
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id, api_key]
+              properties:
+                id:
+                  type: integer
+                api_key:
+                  type: string
+                tail:
+                  type: integer
+                  default: 10000
+      responses:
+        "200":
+          description: Logs del endpoint
+
+  # ============================================================================
+  # 8. MACHINES & HOSTING
+  # ============================================================================
+  /api/v0/machines/:
+    get:
+      tags: [Machines & Hosting]
+      summary: Lista las máquinas físicas pertenecientes al host
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: include_offline
+          in: query
+          required: false
+          schema:
+            type: integer
+            enum: [0, 1]
+      responses:
+        "200":
+          description: Lista de máquinas del host
+
+  /api/v0/machines/{id}/:
+    get:
+      tags: [Machines & Hosting]
+      summary: Obtiene el detalle de una máquina física del host
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdPathParam"
+      responses:
+        "200":
+          description: Detalle de la máquina
+
+  /api/v0/machines/create_asks/:
+    put:
+      tags: [Machines & Hosting]
+      summary: Configura precios y condiciones de oferta bajo demanda (ask) para una máquina
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        "200":
+          description: Oferta ask actualizada
+
+  /api/v0/machines/bulk_create_asks/:
+    put:
+      tags: [Machines & Hosting]
+      summary: Actualiza precios y condiciones ask en bloque para múltiples máquinas
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [machine_ids]
+              properties:
+                machine_ids:
+                  type: array
+                  items:
+                    type: integer
+              additionalProperties: true
+      responses:
+        "200":
+          description: Ofertas ask actualizadas en lote
+
+  /api/v0/machines/{id}/asks/:
+    delete:
+      tags: [Machines & Hosting]
+      summary: Elimina la oferta pública (ask) de una máquina
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdPathParam"
+      responses:
+        "200":
+          description: Oferta ask eliminada
+
+  /api/v0/machines/bulk_asks/:
+    delete:
+      tags: [Machines & Hosting]
+      summary: Elimina en bloque las ofertas públicas (asks) de múltiples máquinas
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [machine_ids]
+              properties:
+                machine_ids:
+                  type: array
+                  items:
+                    type: integer
+      responses:
+        "200":
+          description: Ofertas eliminadas en bloque
+
+  /api/v0/machines/create_bids/:
+    put:
+      tags: [Machines & Hosting]
+      summary: Configura ofertas de subasta (bids)
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        "200":
+          description: Puja configurada
+
+  /api/v0/machines/{id}/minbid/:
+    put:
+      tags: [Machines & Hosting]
+      summary: Actualiza el precio mínimo de subasta (min_bid) de una máquina
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdPathParam"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        "200":
+          description: Precio mínimo de subasta actualizado
+
+  /api/v0/machines/minbid/:
+    put:
+      tags: [Machines & Hosting]
+      summary: Actualiza el precio mínimo de subasta en lote para múltiples máquinas
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [machine_ids]
+              properties:
+                machine_ids:
+                  type: array
+                  items:
+                    type: integer
+              additionalProperties: true
+      responses:
+        "200":
+          description: Precios mínimos actualizados en lote
+
+  /api/v0/machines/{id}/contracts/:
+    get:
+      tags: [Machines & Hosting]
+      summary: Lista los contratos activos sobre una máquina del host
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdPathParam"
+      responses:
+        "200":
+          description: Lista de contratos (`{contracts: [...]}`)
+
+  /api/v0/machines/maintenances/:
+    post:
+      tags: [Machines & Hosting]
+      summary: Consulta las ventanas de mantenimiento programadas para una lista de máquinas
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [machine_ids]
+              properties:
+                machine_ids:
+                  type: array
+                  items:
+                    type: integer
+      responses:
+        "200":
+          description: Ventanas de mantenimiento devueltas
+    delete:
+      tags: [Machines & Hosting]
+      summary: Elimina una ventana de mantenimiento por query param
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: maintenance_id
+          in: query
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Mantenimiento cancelado
+
+  /api/v0/machines/maintenances/{id}/:
+    delete:
+      tags: [Machines & Hosting]
+      summary: Elimina una ventana de mantenimiento por ID en ruta
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdPathParam"
+      responses:
+        "200":
+          description: Mantenimiento eliminado
+
+  /api/v0/machines/maintenances/batch/:
+    post:
+      tags: [Machines & Hosting]
+      summary: Programa ventanas de mantenimiento en lote para múltiples máquinas
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [machine_ids, sdate, duration]
+              properties:
+                machine_ids:
+                  type: array
+                  items:
+                    type: integer
+                sdate:
+                  type: integer
+                  description: Timestamp Unix de inicio
+                duration:
+                  type: number
+                  description: Duración en segundos o horas
+                maintenance_category:
+                  type: string
+      responses:
+        "200":
+          description: Mantenimientos agendados
+    delete:
+      tags: [Machines & Hosting]
+      summary: Cancela múltiples ventanas de mantenimiento en lote
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [maintenance_ids]
+              properties:
+                maintenance_ids:
+                  type: array
+                  items:
+                    type: integer
+      responses:
+        "200":
+          description: Mantenimientos eliminados
+
+  /api/v0/machines/{id}/dnotify/:
+    put:
+      tags: [Machines & Hosting]
+      summary: Envía notificación de mantenimiento programado para una máquina
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdPathParam"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [sdate, duration, client_id]
+              properties:
+                sdate:
+                  type: integer
+                duration:
+                  type: number
+                client_id:
+                  type: string
+                  example: me
+      responses:
+        "200":
+          description: Notificación registrada
+
+  /api/v0/machines/dnotify/:
+    put:
+      tags: [Machines & Hosting]
+      summary: Envía notificación de mantenimiento en lote para múltiples máquinas
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [sdate, duration, machine_ids, client_id]
+              properties:
+                sdate:
+                  type: integer
+                duration:
+                  type: number
+                machine_ids:
+                  type: array
+                  items:
+                    type: integer
+                client_id:
+                  type: string
+                  example: me
+      responses:
+        "200":
+          description: Notificaciones registradas
+
+  /api/v0/machines/self-test/request-logs/:
+    put:
+      tags: [Machines & Hosting]
+      summary: Solicita los logs de una prueba de autodiagnóstico (self-test)
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: instance_id
+          in: query
+          required: true
+          schema:
+            type: integer
+        - name: tail
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 5000
+      responses:
+        "200":
+          description: Logs de self-test solicitados
+
+  /api/v0/machines/{id}/reports/:
+    get:
+      tags: [Machines & Hosting]
+      summary: Obtiene los reportes de incidentes de una máquina
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdPathParam"
+      responses:
+        "200":
+          description: Lista de reportes de la máquina
+
+  /api/v0/machines/{id}/report/:
+    put:
+      tags: [Machines & Hosting]
+      summary: Envía un reporte de problema técnico sobre una máquina
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdPathParam"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [instance_id, problem, message]
+              properties:
+                instance_id:
+                  type: integer
+                problem:
+                  type: string
+                message:
+                  type: string
+      responses:
+        "200":
+          description: Reporte enviado
+
+  /api/v0/machines/errors/count/:
+    get:
+      tags: [Machines & Hosting]
+      summary: Obtiene el conteo de errores activos en las máquinas del host
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Conteo de errores devuelto
+
+  /api/v0/machines/notice/dismiss/:
+    post:
+      tags: [Machines & Hosting]
+      summary: Descarta una notificación o alerta de máquina
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [notice_id]
+              properties:
+                notice_id:
+                  type: integer
+      responses:
+        "200":
+          description: Notificación descartada
+
+  /api/v0/users/{userId}/machine-reports/:
+    get:
+      tags: [Machines & Hosting]
+      summary: Lista todos los reportes de máquinas recibidos por un host
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/UserIdPathParam"
+      responses:
+        "200":
+          description: Array de reportes de máquinas
+
+  /api/v0/users/{userId}/machine-reports/acknowledge/:
+    post:
+      tags: [Machines & Hosting]
+      summary: Marca reportes de máquinas como leídos/atendidos
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/UserIdPathParam"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [report_ids]
+              properties:
+                report_ids:
+                  type: array
+                  items:
+                    type: integer
+      responses:
+        "200":
+          description: Reportes confirmados
+
+  /api/v0/host/sla_ask_allowed/:
+    get:
+      tags: [Machines & Hosting]
+      summary: Consulta si el host cumple los requisitos para ofrecer contratos con SLA
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Estado de elegibilidad SLA
+
+  /api/v0/host/sla_backtest/:
+    get:
+      tags: [Machines & Hosting]
+      summary: Ejecuta una simulación histórica (backtest) de SLA para el host
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Resultado del backtest SLA
+
+  # ============================================================================
+  # 9. BILLING & STRIPE
+  # ============================================================================
+  /api/v0/users/spend-rate/:
+    get:
+      tags: [Billing & Stripe]
+      summary: Obtiene la tasa de gasto actual del usuario
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Tasa de gasto actual
+
+  /api/v0/invoices/:
+    get:
+      tags: [Billing & Stripe]
+      summary: Consulta facturas y cargos con filtros avanzados
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: select_cols
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: select_filters
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: user_id
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Lista de facturas
+
+  /api/v0/users/{userId}/invoices/:
+    get:
+      tags: [Billing & Stripe]
+      summary: Lista las facturas de un usuario específico
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/UserIdPathParam"
+      responses:
+        "200":
+          description: Facturas del usuario
+
+  /api/v0/users/{userId}/payment-methods/:
+    get:
+      tags: [Billing & Stripe]
+      summary: Lista las tarjetas y métodos de pago guardados del usuario
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/UserIdPathParam"
+      responses:
+        "200":
+          description: Métodos de pago del usuario
+
+  /api/v0/users/{userId}/payment-methods/{paymentMethodId}/:
+    put:
+      tags: [Billing & Stripe]
+      summary: Establece un método de pago como principal
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/UserIdPathParam"
+        - name: paymentMethodId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                primary:
+                  type: boolean
+                  example: true
+      responses:
+        "200":
+          description: Método de pago actualizado
+    delete:
+      tags: [Billing & Stripe]
+      summary: Elimina un método de pago guardado
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/UserIdPathParam"
+        - name: paymentMethodId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Método de pago eliminado
+
+  /api/v0/users/current/payment-checkout/:
+    post:
+      tags: [Billing & Stripe]
+      summary: Inicia una sesión de checkout para agregar un método de pago
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Sesión de checkout iniciada
+
+  /api/v0/stripe/attach-payment-method/:
+    post:
+      tags: [Billing & Stripe]
+      summary: Vincula un PaymentMethod de Stripe a la cuenta del usuario
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [paymentMethodId]
+              properties:
+                paymentMethodId:
+                  type: string
+      responses:
+        "200":
+          description: Método de pago vinculado
+
+  /api/v0/stripe/payment-intent/:
+    post:
+      tags: [Billing & Stripe]
+      summary: Crea un PaymentIntent en Stripe para comprar créditos
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [paymentMethodId, amount]
+              properties:
+                paymentMethodId:
+                  type: string
+                amount:
+                  type: number
+                saveCard:
+                  type: boolean
+      responses:
+        "200":
+          description: PaymentIntent creado
+
+  /api/v0/stripe/confirm-payment-status/:
+    post:
+      tags: [Billing & Stripe]
+      summary: Confirma en el backend el estado de un PaymentIntent de Stripe
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [payment_intent]
+              properties:
+                payment_intent:
+                  type: string
+      responses:
+        "200":
+          description: Pago confirmado
+
+  /api/v0/users/current/credit/:
+    post:
+      tags: [Billing & Stripe]
+      summary: Agrega crédito a la cuenta del usuario actual
+      security:
+        - CookieAuth: []
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        "200":
+          description: Crédito agregado
+
+  /api/v0/users/current/credit-pay/:
+    post:
+      tags: [Billing & Stripe]
+      summary: Ejecuta un pago directo de créditos
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        "200":
+          description: Pago procesado
+
+  /api/v0/commands/transfer_credit/:
+    put:
+      tags: [Billing & Stripe]
+      summary: Transfiere créditos a otro usuario de Vast.ai
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [recipient, amount]
+              properties:
+                recipient:
+                  type: string
+                amount:
+                  type: number
+      responses:
+        "200":
+          description: Transferencia de crédito completada
+
+  /api/v0/users/current/payment-crypto-com/:
+    post:
+      tags: [Billing & Stripe]
+      summary: Crea una orden de recarga de créditos con Crypto.com Pay
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [amount_cents, currency]
+              properties:
+                amount_cents:
+                  type: integer
+                currency:
+                  type: string
+                  example: USD
+      responses:
+        "200":
+          description: Orden de pago Crypto.com creada
+
+  /api/v0/users/current/payment-bitpay/:
+    post:
+      tags: [Billing & Stripe]
+      summary: Crea una factura de recarga de créditos con BitPay
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [amount, currency, description]
+              properties:
+                amount:
+                  type: number
+                currency:
+                  type: string
+                  example: USD
+                description:
+                  type: string
+                  example: Vast.ai Credits
+      responses:
+        "200":
+          description: Factura BitPay generada
+
+  /api/v0/stripe-connect-start/:
+    get:
+      tags: [Billing & Stripe]
+      summary: Obtiene el enlace de onboarding de Stripe Connect para pagos a hosts
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Enlace de onboarding generado
+
+  /api/v0/stripe-connect-redirect/:
+    get:
+      tags: [Billing & Stripe]
+      summary: Redirige al dashboard de Stripe Connect del host
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: URL de redirección a Stripe Connect
+
+  /api/v0/stripe-connect-return/{id}/:
+    get:
+      tags: [Billing & Stripe]
+      summary: Procesa el retorno desde el flujo de onboarding de Stripe Connect
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdPathParam"
+      responses:
+        "200":
+          description: Estado de Stripe Connect actualizado
+
+  /api/v0/stripe-connect-disconnect/:
+    get:
+      tags: [Billing & Stripe]
+      summary: Desvincula la cuenta de Stripe Connect del host
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Cuenta de Stripe Connect desconectada
+
+  # ============================================================================
+  # 10. TEAMS & RBAC
+  # ============================================================================
+  /api/v0/team/:
+    post:
+      tags: [Teams & RBAC]
+      summary: Crea un nuevo equipo (Team)
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [team_name]
+              properties:
+                team_name:
+                  type: string
+                transfer_credit:
+                  type: number
+      responses:
+        "200":
+          description: Equipo creado
+    put:
+      tags: [Teams & RBAC]
+      summary: Actualiza el nombre o configuración del equipo
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [team_name]
+              properties:
+                team_name:
+                  type: string
+      responses:
+        "200":
+          description: Equipo actualizado
+    delete:
+      tags: [Teams & RBAC]
+      summary: Elimina el equipo actual
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Equipo eliminado
+
+  /api/v0/team/transfer/:
+    put:
+      tags: [Teams & RBAC]
+      summary: Transfiere la propiedad del equipo a otro miembro
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [new_team_owner_id]
+              properties:
+                new_team_owner_id:
+                  type: integer
+                delete_billing:
+                  type: boolean
+      responses:
+        "200":
+          description: Propiedad transferida
+
+  /api/v0/team/invite/:
+    post:
+      tags: [Teams & RBAC]
+      summary: Envía una invitación por correo para unirse al equipo
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, role]
+              properties:
+                email:
+                  type: string
+                role:
+                  type: string
+      responses:
+        "200":
+          description: Invitación enviada
+
+  /api/v0/team/invite/{code}/:
+    get:
+      tags: [Teams & RBAC]
+      summary: Acepta una invitación a un equipo mediante código
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: code
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Invitación aceptada
+
+  /api/v0/team/members/:
+    get:
+      tags: [Teams & RBAC]
+      summary: Lista todos los miembros del equipo
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Lista de miembros
+
+  /api/v0/team/members/{id}/:
+    delete:
+      tags: [Teams & RBAC]
+      summary: Elimina a un miembro del equipo
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdPathParam"
+      responses:
+        "200":
+          description: Miembro eliminado
+
+  /api/v0/team/members/{id}/roles/:
+    post:
+      tags: [Teams & RBAC]
+      summary: Asigna un rol adicional a un miembro del equipo
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdPathParam"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [role]
+              properties:
+                role:
+                  type: string
+      responses:
+        "200":
+          description: Rol asignado
+    put:
+      tags: [Teams & RBAC]
+      summary: Actualiza el rol de un miembro del equipo
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdPathParam"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [member_id, role_id]
+              properties:
+                member_id:
+                  type: integer
+                role_id:
+                  type: integer
+      responses:
+        "200":
+          description: Rol actualizado
+    delete:
+      tags: [Teams & RBAC]
+      summary: Remueve un rol de un miembro del equipo
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdPathParam"
+        - name: role
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Rol removido
+
+  /api/v0/team/roles-full/:
+    get:
+      tags: [Teams & RBAC]
+      summary: Obtiene todos los roles del equipo con su matriz completa de permisos
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Roles completos del equipo
+
+  /api/v0/team/roles/:
+    post:
+      tags: [Teams & RBAC]
+      summary: Crea un nuevo rol RBAC en el equipo
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, permissions]
+              properties:
+                name:
+                  type: string
+                permissions:
+                  type: object
+                  additionalProperties: true
+      responses:
+        "200":
+          description: Rol creado
+
+  /api/v0/team/roles/{id}/:
+    put:
+      tags: [Teams & RBAC]
+      summary: Modifica un rol existente del equipo
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdPathParam"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: true
+      responses:
+        "200":
+          description: Rol actualizado
+    delete:
+      tags: [Teams & RBAC]
+      summary: Elimina un rol del equipo
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/IdPathParam"
+      responses:
+        "200":
+          description: Rol eliminado
+
+  /api/v0/team/sessions/:
+    get:
+      tags: [Teams & RBAC]
+      summary: Lista las sesiones activas de los miembros del equipo
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Sesiones del equipo
+
+  /api/v0/team/apikeys/:
+    get:
+      tags: [Teams & RBAC]
+      summary: Lista las API Keys pertenecientes al equipo
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: API Keys del equipo
+
+  /api/v0/team/balances/:
+    get:
+      tags: [Teams & RBAC]
+      summary: Obtiene los saldos financieros del equipo
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Balances del equipo
+
+  # ============================================================================
+  # 11. ACCOUNT, SECRETS & CLOUD CONNECTIONS
+  # ============================================================================
+  /api/v0/users/{userId}/:
+    put:
+      tags: [Account, Secrets & Cloud]
+      summary: Edita atributos o dirección de correo de un usuario por ID
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/UserIdPathParam"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                email:
+                  type: string
+              additionalProperties: true
+      responses:
+        "200":
+          description: Perfil actualizado
+
+  /api/v0/users/{userId}/verify-email/:
+    post:
+      tags: [Account, Secrets & Cloud]
+      summary: Reenvía el correo de verificación de cuenta
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/UserIdPathParam"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, username]
+              properties:
+                email:
+                  type: string
+                username:
+                  type: string
+      responses:
+        "200":
+          description: Correo de verificación enviado
+
+  /api/v0/users/current/change-email/:
+    post:
+      tags: [Account, Secrets & Cloud]
+      summary: Solicita un cambio de dirección de email
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username]
+              properties:
+                username:
+                  type: string
+      responses:
+        "200":
+          description: Cambio de correo solicitado
+
+  /api/v0/users/current/password-resets/:
+    post:
+      tags: [Account, Secrets & Cloud]
+      summary: Solicita un enlace de restablecimiento de contraseña por email
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username]
+              properties:
+                username:
+                  type: string
+      responses:
+        "200":
+          description: Correo de recuperación enviado
+
+  /api/v0/users/save-context/:
+    put:
+      tags: [Account, Secrets & Cloud]
+      summary: Guarda el contexto activo de sesión (Personal vs. Team)
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [context_key_id]
+              properties:
+                context_key_id:
+                  type: integer
+      responses:
+        "200":
+          description: Contexto guardado
+
+  /api/v0/audit_logs/:
+    get:
+      tags: [Account, Secrets & Cloud]
+      summary: Consulta los registros de auditoría de la cuenta
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: select_filters
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Registros de auditoría
+
+  /api/v0/users/{userId}/referral-count/:
+    get:
+      tags: [Account, Secrets & Cloud]
+      summary: Obtiene el número de usuarios referidos por la cuenta
+      security:
+        - BearerAuth: []
+      parameters:
+        - $ref: "#/components/parameters/UserIdPathParam"
+      responses:
+        "200":
+          description: Métricas de referidos
+
+  /api/v0/referral/{code}/:
+    put:
+      tags: [Account, Secrets & Cloud]
+      summary: Registra la atribución de un código de referido
+      parameters:
+        - name: code
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Referido registrado
+
+  /api/v1/counts/:
+    get:
+      tags: [Account, Secrets & Cloud]
+      summary: Obtiene el conteo total de instancias y volúmenes del usuario
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Contadores de recursos
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    properties:
+                      total_instances:
+                        type: integer
+                      total_volumes:
+                        type: integer
+
+  /api/v0/secrets/:
+    get:
+      tags: [Account, Secrets & Cloud]
+      summary: Lista las claves de secretos almacenadas en la cuenta
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Objeto de secretos (`{secrets: {...}}`)
+    post:
+      tags: [Account, Secrets & Cloud]
+      summary: Crea un secreto individual o un lote de variables de entorno
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                key:
+                  type: string
+                value:
+                  type: string
+                env_vars:
+                  type: object
+                  additionalProperties:
+                    type: string
+      responses:
+        "200":
+          description: Secreto creado
+    put:
+      tags: [Account, Secrets & Cloud]
+      summary: Actualiza el valor de un secreto existente
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [key, value]
+              properties:
+                key:
+                  type: string
+                value:
+                  type: string
+      responses:
+        "200":
+          description: Secreto actualizado
+    delete:
+      tags: [Account, Secrets & Cloud]
+      summary: Elimina un secreto de la cuenta
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [key]
+              properties:
+                key:
+                  type: string
+      responses:
+        "200":
+          description: Secreto eliminado
+
+  /api/v0/users/cloud/:
+    get:
+      tags: [Account, Secrets & Cloud]
+      summary: Lista las integraciones Cloud externas configuradas (Drive, S3, Dropbox, B2, HF)
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Lista de conexiones Cloud
+    post:
+      tags: [Account, Secrets & Cloud]
+      summary: Registra una nueva conexión con un proveedor Cloud o Hugging Face
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CloudConnectionInput"
+      responses:
+        "200":
+          description: Conexión Cloud creada
+    delete:
+      tags: [Account, Secrets & Cloud]
+      summary: Elimina una conexión Cloud externa
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [id]
+              properties:
+                id:
+                  type: integer
+      responses:
+        "200":
+          description: Conexión Cloud eliminada
+
+  /api/v0/users/cloud/dropbox/start/:
+    get:
+      tags: [Account, Secrets & Cloud]
+      summary: Inicia el flujo OAuth para autorizar una conexión con Dropbox
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: name
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: URL de autorización de Dropbox
+
+  # ============================================================================
+  # 12. TELEMETRY, SUPPORT, MARKETING & PORTAL PUBLIC API
+  # ============================================================================
+  /api/v0/users/crisp-identity/:
+    get:
+      tags: [Telemetry, Support & Portal]
+      summary: Obtiene el token de identidad firmado para el chat de soporte Crisp
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Identidad firmada para Crisp Chat
+        "204":
+          description: Sin identidad verificada disponible
+
+  /api/v0/telemetry/token/:
+    get:
+      tags: [Telemetry, Support & Portal]
+      summary: Obtiene un token efímero para envío de telemetría del cliente
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Token de telemetría
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token:
+                    type: string
+                  telemetry_url:
+                    type: string
+                  expires_in_sec:
+                    type: integer
+
+  /api/csp-reports:
+    post:
+      tags: [Telemetry, Support & Portal]
+      summary: Recibe reportes de violaciones de Content Security Policy (CSP)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: array
+              items:
+                type: object
+                properties:
+                  document-uri:
+                    type: string
+                  violated-directive:
+                    type: string
+                  effective-directive:
+                    type: string
+                  blocked-uri:
+                    type: string
+                  source-file:
+                    type: string
+                  line-number:
+                    type: integer
+                  column-number:
+                    type: integer
+                  disposition:
+                    type: string
+      responses:
+        "204":
+          description: Reporte CSP recibido
+
+  /version.json:
+    get:
+      tags: [Telemetry, Support & Portal]
+      summary: Devuelve el identificador de versión del build actual del frontend
+      responses:
+        "200":
+          description: Versión actual de la aplicación
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  version:
+                    type: string
+
+  /api/v1/hubspot/contacts/:
+    post:
+      tags: [Telemetry, Support & Portal]
+      summary: Sincroniza el usuario autenticado como contacto en HubSpot
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Contacto sincronizado
+
+  /api/v1/hubspot/subscriptions/marketing/:
+    get:
+      tags: [Telemetry, Support & Portal]
+      summary: Consulta el estado de suscripción a correos de marketing en HubSpot
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Estado de suscripción
+    post:
+      tags: [Telemetry, Support & Portal]
+      summary: Suscribe al usuario a correos de marketing en HubSpot
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Suscripción activada
+    delete:
+      tags: [Telemetry, Support & Portal]
+      summary: Cancela la suscripción a correos de marketing en HubSpot
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Suscripción cancelada
+
+  /api/v1/hubspot/newsletters/:
+    get:
+      tags: [Telemetry, Support & Portal]
+      summary: Consulta el estado de suscripción al newsletter en HubSpot
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Estado de suscripción al newsletter
+    post:
+      tags: [Telemetry, Support & Portal]
+      summary: Suscribe al usuario al newsletter en HubSpot
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Suscripción al newsletter activada
+    delete:
+      tags: [Telemetry, Support & Portal]
+      summary: Da de baja al usuario del newsletter en HubSpot
+      security:
+        - BearerAuth: []
+      responses:
+        "200":
+          description: Suscripción al newsletter cancelada
+
+  /api/v0/mailchimp/audience/e04ab4f5fd/:
+    get:
+      tags: [Telemetry, Support & Portal]
+      summary: Verifica el estado de un email en la audiencia de Mailchimp
+      security:
+        - BearerAuth: []
+      parameters:
+        - name: email
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Estado en Mailchimp
+    post:
+      tags: [Telemetry, Support & Portal]
+      summary: Registra un email en la audiencia de Mailchimp
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, status]
+              properties:
+                email:
+                  type: string
+                status:
+                  type: string
+      responses:
+        "200":
+          description: Suscrito en Mailchimp
+    put:
+      tags: [Telemetry, Support & Portal]
+      summary: Actualiza el estado de suscripción en la audiencia de Mailchimp
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, status]
+              properties:
+                email:
+                  type: string
+                status:
+                  type: string
+      responses:
+        "200":
+          description: Estado actualizado en Mailchimp
+
+  /api/models:
+    get:
+      tags: [Telemetry, Support & Portal]
+      summary: Lista los modelos de IA del portal público con sus plantillas asociadas (vast.ai)
+      servers:
+        - url: https://vast.ai
+      parameters:
+        - name: includeTemplates
+          in: query
+          required: false
+          schema:
+            type: integer
+            example: 1
+      responses:
+        "200":
+          description: Array de modelos del portal público
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    slug:
+                      type: string
+                    title:
+                      type: string
+                    description:
+                      type: string
+                    short_description:
+                      type: string
+                    provider:
+                      type: string
+                    family:
+                      type: string
+                    tags:
+                      type: array
+                      items:
+                        type: string
+                    modalities:
+                      type: array
+                      items:
+                        type: string
+                    updated_at:
+                      type: string
+                    featured:
+                      type: boolean
+                    templates:
+                      type: array
+                      items:
+                        type: object
+
+  /api/gpu-price-ticker:
+    get:
+      tags: [Telemetry, Support & Portal]
+      summary: Devuelve precios en vivo para el ticker de GPUs en artículos y páginas de vast.ai
+      servers:
+        - url: https://vast.ai
+      parameters:
+        - name: gpus
+          in: query
+          required: true
+          schema:
+            type: string
+            example: "RTX 5090,RTX 4090,H200,H100 SXM,A100 SXM4,RTX 3090"
+      responses:
+        "200":
+          description: Precios actuales por modelo de GPU
+
+  /api/quick-help-search:
+    get:
+      tags: [Telemetry, Support & Portal]
+      summary: Búsqueda rápida asistida en la documentación desde el portal vast.ai
+      servers:
+        - url: https://vast.ai
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema:
+            type: string
+        - name: context
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Respuesta de ayuda rápida
+
+  /api/hubspot/form:
+    get:
+      tags: [Telemetry, Support & Portal]
+      summary: Obtiene el esquema de un formulario de HubSpot por formID (vast.ai)
+      servers:
+        - url: https://vast.ai
+      parameters:
+        - name: formID
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Esquema del formulario HubSpot
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  name:
+                    type: string
+                  fieldGroups:
+                    type: array
+                    items:
+                      type: object
+                  configuration:
+                    type: object
+                  displayOptions:
+                    type: object
+                  legalConsentOptions:
+                    type: object
+
+  /api/hubspot/submit:
+    post:
+      tags: [Telemetry, Support & Portal]
+      summary: Envía los datos de un formulario comercial a HubSpot (vast.ai)
+      servers:
+        - url: https://vast.ai
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [portalID, formID, formValues]
+              properties:
+                portalID:
+                  type: string
+                formID:
+                  type: string
+                formValues:
+                  type: object
+                formData:
+                  type: object
+                honeypot:
+                  type: string
+                context:
+                  type: object
+      responses:
+        "200":
+          description: Formulario enviado
+
+  /api/hubspot-subscribe:
+    post:
+      tags: [Telemetry, Support & Portal]
+      summary: Suscribe un correo electrónico al boletín desde el footer público (vast.ai)
+      servers:
+        - url: https://vast.ai
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email]
+              properties:
+                email:
+                  type: string
+      responses:
+        "200":
+          description: Suscripción registrada

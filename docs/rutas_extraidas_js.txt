@@ -1,0 +1,1136 @@
+================================================================================
+ EXTRACCIÓN AUTOMÁTICA DE RUTAS DE API Y SERVICIOS EN FRONTEND_JS (VAST.AI)
+================================================================================
+
+Total de archivos JS analizados : 129
+Total de constantes base (/api/): 28
+Total de llamadas/rutas únicas  : 138
+Total de patrones de URL únicos : 107
+
+--- 1. CONSTANTES BASE DE API DETECTADAS ---
+  zbe      = /api/csp-reports
+  Egt      = /api/v0/
+  zu       = /api/v0/auth/
+  Gx       = /api/v0/autojobs/
+  s5       = /api/v0/commands/
+  Nht      = /api/v0/docker/
+  Xx       = /api/v0/endptjobs/
+  U2e      = /api/v0/host/
+  H2e      = /api/v0/instances
+  ti       = /api/v0/instances/
+  jn       = /api/v0/machines/
+  YF       = /api/v0/mailchimp/
+  E0e      = /api/v0/model_library/
+  Um       = /api/v0/secrets/
+  ygt      = /api/v0/serverless/
+  _gt      = /api/v0/serverless/price_estimate/
+  q2e      = /api/v0/template/
+  nCt      = /api/v0/template/params
+  an       = /api/v0/users/
+  RS       = /api/v0/users/cloud/
+  hmt      = /api/v1/instances/
+  W2e      = /api/v1/template/
+  QF       = /api/v1/templates/
+  Kx       = ?autoscaler_instance=prod
+  Qx       = ?autoscaler_instance=prod
+  XF       = e04ab4f5fd
+  Yx       = https://run.vast.ai
+  JF       = https://run.vast.ai
+
+--- 2. MAPAS DE SERVICIOS EXPORTADOS (Be.vast.*) ---
+  [index-BuNixwUr_d11e6e082c.js] d6t = { getInvoices:Ift,getReferredUsers:Jft,getTemplates:Oft,getAutoscalerTemplates:Pft,getSSHKeys:a6t,updateSSHKey:o6t,createSSHKey:i6t,deleteSSHKey:s6t,updateTemplate:Dft,deleteTemplate:Hft,createTemplate:Fft,saveTemplateToUser:Uft,getPublicTemplates:Aft,userTemplates:Yft,getTemplateByHash:r6t,getTemplateByHash_v2:n6t,resendVerificationEmail:$ft,bitpayPayment:Nft,crypoComPayment:Vft,getPaymentMethods:Bft,deletePaymentMethod:jft,updatePrimaryPaymentMethod:zft,addCard:Zft,payCredits:Qft,saveUserContext:qft,logOut:Wft,resetPassword:Gft,getCurrentUser:e6t,getGithubEmail:t6t,getUserTemplates:Xft,editEmail:l6t,editUser:c6t,updateUser:wF,changeEmail:Kft,getAuditLogs:u6t,getUserMachineReports:Mft,acknowledgeMachineReports:Tft,getSpendRate:Rft,getCrispIdentity:Yce }
+  [index-BuNixwUr_d11e6e082c.js] q8t = { stripeConnectRedirect:V8t,stripeConnectReturn:N8t,testJupyterPort:j8t,getViteReadme:z8t,refer:Z8t }
+  [index-BuNixwUr_d11e6e082c.js] wht = { getApiKeys:pht,deleteApiKey:hht,createCustomKey:mht,createApiKey:yht,createModelsApiKey:Cht,getSessions:vht,deleteSessions:bht }
+  [index-BuNixwUr_d11e6e082c.js] Oht = { getBundles:P2e,search:Iht }
+  [index-BuNixwUr_d11e6e082c.js] Vht = { resetApiKey:Fht,rsync:Uht,cancelCopy:Aht,cancelSync:Pht,getCopySize:Dht,transferCredit:Hht }
+  [index-BuNixwUr_d11e6e082c.js] F2e = { getTags:Bht,fetchPublicTags:jht,fetchPrivateTags:zht,validateAuth:Zht }
+  [index-BuNixwUr_d11e6e082c.js] nmt = { getSlaAskAllowed:tmt,getSlaBacktest:rmt }
+  [index-BuNixwUr_d11e6e082c.js] umt = { createContact:amt,createMarketingSubscription:D2e,createNewsletterSubscription:imt,deleteMarketingSubscription:omt,deleteNewsletterSubscription:smt,getMarketingSubscription:lmt,getNewsletterSubscription:cmt }
+  [index-BuNixwUr_d11e6e082c.js] pmt = { createDirectoryListing:dmt,getDirectoryListingRequest:fmt }
+  [index-BuNixwUr_d11e6e082c.js] Amt = { getInstance:mmt,getInstances:gmt,getInstancesV1:V2e,getInstancesByIds:Cmt,getInstancesFilters:ymt,getInstanceBalance:Emt,prepayInstance:bmt,updateInstanceState:wmt,deleteInstance:_mt,getInstanceLogs:xmt,getVmInstanceCreated:Smt,reboot:kmt,changeLabel:Mmt,getSSHKeys:Tmt,connectSSH:Lmt,addSSH:Rmt,removeSSH:$mt,count:vmt,updateInstance:Imt,recycleInstance:Omt }
+  [index-BuNixwUr_d11e6e082c.js] tgt = { getMachine:Umt,getMachines:Fmt,getMachineMaintenances:Pmt,getMachineReports:Bmt,getMachineErrorsCount:Qmt,dismissMachineNotice:Xmt,deleteAsk:Zmt,setMaintenance:Gmt,updateMinBid:Vmt,updateAsk:Dmt,createBid:Kmt,reportMachine:Ymt,updateMinBids:Nmt,bulkUpdateAsks:Hmt,bulkDeleteAsks:qmt,setMaintenances:Wmt,deleteMachineMaintenance:B2e,batchScheduleMaintenances:Jmt,batchDeleteMaintenances:egt,requestSelfTestLogs:jmt,getMachineContracts:zmt }
+  [index-BuNixwUr_d11e6e082c.js] ogt = { createDiscordConnection:j2e,deleteDiscordConnection:igt,getGithubEmail:ngt }
+  [index-BuNixwUr_d11e6e082c.js] Cgt = { getSecrets:fgt,createSecret:pgt,createSecrets:hgt,updateSecret:mgt,deleteSecret:ggt }
+  [index-BuNixwUr_d11e6e082c.js] Ogt = { getPayoutOnboardingLink:Z2e,redirect:Lgt,attachPaymentMethod:Rgt,paymentIntent:$gt,confirmPayment:Igt }
+  [index-BuNixwUr_d11e6e082c.js] Qgt = { createTeam:Agt,updateTeam:Pgt,deleteTeam:Fgt,transferTeam:Ugt,sendInvitation:Hgt,acceptInvitation:Dgt,getRoles:Vgt,getTeamMembers:Ngt,getTeamSessions:Bgt,getTeamApiKeys:jgt,getTeamBalances:zgt,createRole:Zgt,editRole:qgt,deleteRole:Wgt,addRoleToTeamMember:Ggt,updateTeamMemberRole:Kgt,removeRoleFromTeamMember:Ygt,removeTeamMember:Xgt }
+  [index-BuNixwUr_d11e6e082c.js] iCt = { saveTemplate:tCt,deleteTemplate:rCt,createTemplate:eCt,getTemplate:G2e }
+  [index-BuNixwUr_d11e6e082c.js] vCt = { sendSmsTfa:oCt,resendSmsTfa:K2e,sendSmsCode:sCt,resendEmailCode:lCt,confirmNewTfaMethod:cCt,sendEmailTfa:uCt,authorizeNewMethod:dCt,confirmAuthorizeNewMethod:fCt,getTfaStatus:pCt,setupTotp:hCt,updateTfaMethod:mCt,deleteTfa:gCt,deactivate2fa:yCt,regenBackupCodes:CCt }
+  [index-BuNixwUr_d11e6e082c.js] SCt = { createLocalVolume:_Ct,createLocalVolumeOffer:xCt,createNetworkVolume:Y2e,deleteVolume:X2e,getNetworkVolumeOffers:Q2e,getVolumes:J2e }
+
+--- 3. RESUMEN DE PATRONES DE RUTA ÚNICOS RESUELTOS ---
+  - /api/
+  - /api/csp-reports
+  - /api/early_access_features/?token=
+  - /api/gpu-price-ticker?gpus=
+  - /api/hubspot-subscribe
+  - /api/hubspot/form?formID=
+  - /api/hubspot/submit
+  - /api/models?includeTemplates=1
+  - /api/quick-help-search?q=
+  - /api/surveys/?token=
+  - /api/v0/
+  - /api/v0/asks/${e}/
+  - /api/v0/audit_logs/
+  - /api/v0/auth/
+  - /api/v0/auth/apikeys/
+  - /api/v0/autojobs/
+  - /api/v0/bundles/
+  - /api/v0/bundles/?q=${e}
+  - /api/v0/commands/
+  - /api/v0/commands/copy_direct/
+  - /api/v0/docker/
+  - /api/v0/endptjobs/
+  - /api/v0/gpu_types/
+  - /api/v0/gpu_types/?status=active
+  - /api/v0/host/
+  - /api/v0/host/sla_ask_allowed/
+  - /api/v0/host/sla_backtest/
+  - /api/v0/instances
+  - /api/v0/instances/
+  - /api/v0/instances/${e}/
+  - /api/v0/instances/balance/${e}/
+  - /api/v0/instances/recycle/${e}/
+  - /api/v0/machines/
+  - /api/v0/machines/create_asks/
+  - /api/v0/mailchimp/
+  - /api/v0/model_library/
+  - /api/v0/network_volumes/
+  - /api/v0/network_volumes/search/
+  - /api/v0/oauth/
+  - /api/v0/oauth/${e}/
+  - /api/v0/oauth/connect-discord/
+  - /api/v0/oauth/disconnect-discord/
+  - /api/v0/oauth/start-discord-oauth/
+  - /api/v0/oauth/state
+  - /api/v0/referral/${e}/
+  - /api/v0/secrets/
+  - /api/v0/serverless/
+  - /api/v0/serverless/price_estimate/
+  - /api/v0/ssh/
+  - /api/v0/ssh/${e}/
+  - /api/v0/stripe-connect-disconnect/
+  - /api/v0/stripe-connect-redirect/
+  - /api/v0/stripe-connect-return/${e}/
+  - /api/v0/stripe-connect-start/
+  - /api/v0/stripe/attach-payment-method/
+  - /api/v0/stripe/confirm-payment-status/
+  - /api/v0/stripe/payment-intent/
+  - /api/v0/team/
+  - /api/v0/team/apikeys/
+  - /api/v0/team/balances/
+  - /api/v0/team/invite/
+  - /api/v0/team/invite/${e}/
+  - /api/v0/team/members/
+  - /api/v0/team/members/${e}/
+  - /api/v0/team/members/${e}/roles/
+  - /api/v0/team/roles-full/
+  - /api/v0/team/roles/
+  - /api/v0/team/roles/${e}/
+  - /api/v0/team/sessions/
+  - /api/v0/team/transfer/
+  - /api/v0/telemetry/token/
+  - /api/v0/template/
+  - /api/v0/template/params
+  - /api/v0/tfa/
+  - /api/v0/tfa/authorize-new-method/
+  - /api/v0/tfa/confirm-new/
+  - /api/v0/tfa/email/
+  - /api/v0/tfa/regen-backup-codes/
+  - /api/v0/tfa/sms/
+  - /api/v0/tfa/sms/resend/
+  - /api/v0/tfa/status/
+  - /api/v0/tfa/totp-setup/
+  - /api/v0/tfa/update/
+  - /api/v0/users/
+  - /api/v0/users/${e}/machine-reports/
+  - /api/v0/users/${e}/machine-reports/acknowledge/
+  - /api/v0/users/${e}/templates/null/
+  - /api/v0/users/${e}/verify-email/
+  - /api/v0/users/${this.state.user.id}/
+  - /api/v0/users/${t}/templates/popular/?query=${e}
+  - /api/v0/users/cloud/
+  - /api/v0/users/crisp-identity/
+  - /api/v0/users/current/
+  - /api/v0/users/current/credit/
+  - /api/v0/users/current/payment-bitpay/
+  - /api/v0/users/current/payment-crypto-com/
+  - /api/v0/users/root/
+  - /api/v0/users/spend-rate/
+  - /api/v0/volumes/
+  - /api/v1/counts/
+  - /api/v1/hubspot/contacts/
+  - /api/v1/hubspot/newsletters/
+  - /api/v1/hubspot/subscriptions/marketing/
+  - /api/v1/instances/
+  - /api/v1/template/
+  - /api/v1/templates/
+  - /api/v3
+
+--- 4. DETALLE DE RUTAS, MÉTODOS, FUNCIONES Y CONTEXTO ---
+
+[001] ARCHIVO : vendors-f67df17f-6b779a9e6ec80104_f45164a591.js
+      MÉTODO  : CONST/REF
+      FUNCIÓN : null
+      RUTA    : /api/
+      RAW     : /api/
+      CONTEXTO: ,2326:(e,t)=>{"use strict";function r(e){return"/api"===e||!!(null==e?void 0:e.startsWith("/api/"))}Object.defineProperty(t,"__esModule",{value:!0}),Object.defineProperty(t,"isAPIRoute",{enumerable:!0,get:function(){return r}})},6519:(e,
+--------------------------------------------------------------------------------
+[002] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : CONST/REF
+      FUNCIÓN : zbe
+      RUTA    : /api/csp-reports
+      RAW     : /api/csp-reports
+      CONTEXTO: ocument.cookie.match(/(?:^|;\s*)__csp_nonce=([A-Za-z0-9_-]+)/);return e?e[1]:""}const zbe="/api/csp-reports",Zbe=3e3,qbe=10,Wbe=8,Gbe=60*60*1e3,Kbe=6e4,sj=300,lj="vastCspReporter",zk=e=>e&&e.length>sj?e.slice(0,sj):e,Ybe=e=>e.split("?")[0],Zk=e=>`$
+--------------------------------------------------------------------------------
+[003] ARCHIVO : vendors-fa70753b-d3a92ab3e0305b9f_1245f769fe.js
+      MÉTODO  : GET
+      FUNCIÓN : inline_literal
+      RUTA    : /api/early_access_features/?token=
+      RAW     : /api/early_access_features/?token=
+      CONTEXTO: ;if(r&&!n)return e(r);this.instance._send_request("".concat(this.instance.config.api_host,"/api/early_access_features/?token=").concat(this.instance.config.token),{},{method:"GET"},function(n){var r,i=n.earlyAccessFeatures;return null==(r=t.instance.persistence)||r.
+--------------------------------------------------------------------------------
+[004] ARCHIVO : _5Bpost_5D-2c7e784d92380220_b27d6d7785.js
+      MÉTODO  : CONST/REF
+      FUNCIÓN : t
+      RUTA    : /api/gpu-price-ticker?gpus=
+      RAW     : /api/gpu-price-ticker?gpus=
+      CONTEXTO: 200,H100 SXM,RTX PRO 6000 S,RTX PRO 6000 WS,A100 SXM4,B200,L40S,RTX 3090,Tesla V100"}=e,t="/api/gpu-price-ticker?gpus=".concat(encodeURIComponent(i)),{data:a,error:c,isLoading:n}=(0,Y.Ay)(t,D,{dedupingInterval:6e4,refreshInterval:3e5,revalidateOnFocus:!0}),l=
+--------------------------------------------------------------------------------
+[005] ARCHIVO : _5Bpost_5D-2c7e784d92380220_b27d6d7785.js
+      MÉTODO  : CONST/REF
+      FUNCIÓN : p
+      RUTA    : /api/gpu-price-ticker?gpus=
+      RAW     : /api/gpu-price-ticker?gpus=
+      CONTEXTO: y.isArray(t)?t.join(","):"string"==typeof t&&t.trim()?t:z,l="marquee"===c,s="table"===c,p="/api/gpu-price-ticker?gpus=".concat(encodeURIComponent(n)),{data:d,error:m,isLoading:g,isValidating:u,mutate:h}=(0,Y.Ay)(p,C,{dedupingInterval:6e4,refreshInterval:3e5,r
+--------------------------------------------------------------------------------
+[006] ARCHIVO : 2906-9645906c4b13461d_52917f7694.js
+      MÉTODO  : POST
+      FUNCIÓN : n
+      RUTA    : /api/hubspot-subscribe
+      RAW     : /api/hubspot-subscribe
+      CONTEXTO: ,i.useState)(""),[n,a]=(0,i.useState)(!1),d=async n=>{n.preventDefault();try{(await fetch("/api/hubspot-subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:e})})).ok&&(a(!0),t(""))}catch(e){console.error("Subs
+--------------------------------------------------------------------------------
+[007] ARCHIVO : _5Bpost_5D-2c7e784d92380220_b27d6d7785.js
+      MÉTODO  : POST
+      FUNCIÓN : r
+      RUTA    : /api/hubspot-subscribe
+      RAW     : /api/hubspot-subscribe
+      CONTEXTO: pen:!0,isSuccess:!1,message:"Please enter a valid email address."});try{let r=await fetch("/api/hubspot-subscribe",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:e})}),i=await r.json();r.ok?(S({isOpen:!0,isSuccess:!
+--------------------------------------------------------------------------------
+[008] ARCHIVO : 6923-f8735bbda9861eac_9f537bb55e.js
+      MÉTODO  : GET
+      FUNCIÓN : e
+      RUTA    : /api/hubspot/form?formID=
+      RAW     : /api/hubspot/form?formID=
+      CONTEXTO: )({}),[R,A]=(0,i.useState)("");(0,i.useEffect)(()=>{let e=async()=>{try{let e=await fetch("/api/hubspot/form?formID=".concat(g));if(!e.ok)throw Error("Failed to fetch form");let r=await e.json();T(r)}catch(e){B(e.message)}finally{j(!1)}};g&&e()},[g]);let P=
+--------------------------------------------------------------------------------
+[009] ARCHIVO : 6923-f8735bbda9861eac_9f537bb55e.js
+      MÉTODO  : POST
+      FUNCIÓN : e
+      RUTA    : /api/hubspot/submit
+      RAW     : /api/hubspot/submit
+      CONTEXTO: n);a&&(t[e.name]=a)}})}),Object.keys(t).length>0){M(t),N(!1);return}try{let e=await fetch("/api/hubspot/submit",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({portalID:m,formID:g,formValues:E,formData:_,honeypot:R,cont
+--------------------------------------------------------------------------------
+[010] ARCHIVO : 128.35ce216bdf747490_cf990a5483.js
+      MÉTODO  : GET
+      FUNCIÓN : e
+      RUTA    : /api/models?includeTemplates=1
+      RAW     : /api/models?includeTemplates=1
+      CONTEXTO: or:"smooth",block:"center"})},100)};(0,l.useEffect)(()=>{(async()=>{try{let e=await fetch("/api/models?includeTemplates=1"),t=await e.json();Array.isArray(t)&&t.length&&w(t)}catch(e){console.error("Failed to load models",e)}})()},[]);let eH=(null==T?void 0:T.gpu
+--------------------------------------------------------------------------------
+[011] ARCHIVO : _app-1e0e136f2c0246fe_5513af9c11.js
+      MÉTODO  : GET
+      FUNCIÓN : e
+      RUTA    : /api/quick-help-search?q=
+      RAW     : /api/quick-help-search?q=
+      CONTEXTO: (0,n._)({surface:p,search_context:a.context,submit_method:t},c(r)));try{let e=await fetch("/api/quick-help-search?q=".concat(encodeURIComponent(r),"&context=").concat(encodeURIComponent(a.context)),{signal:i.signal}),o=await e.json();if(!e.ok)throw Error((n
+--------------------------------------------------------------------------------
+[012] ARCHIVO : vendors-fa70753b-d3a92ab3e0305b9f_1245f769fe.js
+      MÉTODO  : GET
+      FUNCIÓN : inline_literal
+      RUTA    : /api/surveys/?token=
+      RAW     : /api/surveys/?token=
+      CONTEXTO: ;if(r&&!n)return e(r);this.instance._send_request("".concat(this.instance.config.api_host,"/api/surveys/?token=").concat(this.instance.config.token),{},{method:"GET"},function(n){var r,i=n.surveys||[];return null==(r=t.instance.persistence)||r.register
+--------------------------------------------------------------------------------
+[013] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : Egt
+      RUTA    : /api/v0/
+      RAW     : /api/v0/
+      CONTEXTO: ,t)=>await ce.get(_gt,{params:e,headers:{Authorization:`Bearer ${t}`}}),Sgt={get:xgt},Egt="/api/v0/",kgt=async(e,t,r,n,a)=>{const i=bF({select_cols:r,select_filters:{...t},user_id:e,limit:a});return await ce.get(`${Egt}invoices/`,{params:i,
+--------------------------------------------------------------------------------
+[014] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : PUT
+      FUNCIÓN : dht
+      RUTA    : /api/v0/asks/${e}/
+      RAW     : /api/v0/asks/${e}/
+      CONTEXTO: {Authorization:`Bearer ${t}`}}),uht={acceptInvitation:cht},dht=async(e,t,r)=>await ce.put(`/api/v0/asks/${e}/`,t,{headers:{"Content-Type":"application/json",Authorization:`Bearer ${r}`},withCredentials:!0}),fht={updateAsk:dht},zu="/api/v0/auth/",pht=
+--------------------------------------------------------------------------------
+[015] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : r
+      RUTA    : /api/v0/audit_logs/
+      RAW     : /api/v0/audit_logs/
+      CONTEXTO: earer ${e}`},data:t}),u6t=async(e,t)=>{const r=bF({select_filters:t});return await ce.get("/api/v0/audit_logs/",{headers:{"Content-Type":"application/json",Authorization:`Bearer ${e}`},params:r})},wF=({bearerToken:e,data:t})=>ce({method:"put",url:an,h
+--------------------------------------------------------------------------------
+[016] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : zu
+      RUTA    : /api/v0/auth/
+      RAW     : /api/v0/auth/
+      CONTEXTO: pplication/json",Authorization:`Bearer ${r}`},withCredentials:!0}),fht={updateAsk:dht},zu="/api/v0/auth/",pht=async e=>await ce.get(`${zu}apikeys/`,{headers:{Authorization:`Bearer ${e}`}}),Onr=async e=>await ce.get(`${zu}machine_key/`,{headers:{
+--------------------------------------------------------------------------------
+[017] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : POST
+      FUNCIÓN : Cht
+      RUTA    : /api/v0/auth/apikeys/
+      RAW     : `${zu}apikeys/`
+      CONTEXTO: {r}`}}),ght=ca({api:{models_write:{}}}),Cht=async(e,t)=>ce.post(`${zu}apikeys/`,{name:e,permissions:ght},{headers:{Authorization:`Bearer ${t}`}}),yht=async(e,t)=>await ce.post(`${zu}apikeys/`,{name:t},{headers:{Authorization:`Bearer ${e}`}}),vht
+--------------------------------------------------------------------------------
+[018] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : Gx
+      RUTA    : /api/v0/autojobs/
+      RAW     : /api/v0/autojobs/
+      CONTEXTO: tomKey:mht,createApiKey:yht,createModelsApiKey:Cht,getSessions:vht,deleteSessions:bht},Gx="/api/v0/autojobs/",_ht="prod",Kx=`?autoscaler_instance=${_ht}`,Yx="https://run.vast.ai",xht=async e=>await ce.get(`${Gx}${Kx}`,{headers:{Authorization:`Bearer
+--------------------------------------------------------------------------------
+[019] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : P2e
+      RUTA    : /api/v0/bundles/
+      RAW     : /api/v0/bundles/
+      CONTEXTO: [r]:JSON.stringify(n)}),{}),P2e=({bearerToken:e,params:t,signal:r})=>ce({method:"get",url:"/api/v0/bundles/",params:A2e(t),headers:e?{Authorization:`Bearer ${e}`}:{},...r?{signal:r}:{}}),Iht=async(e,t)=>{try{return await ce.get(`/api/v0/bundles/?q=
+--------------------------------------------------------------------------------
+[020] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : Iht
+      RUTA    : /api/v0/bundles/?q=${e}
+      RAW     : /api/v0/bundles/?q=${e}
+      CONTEXTO: orization:`Bearer ${e}`}:{},...r?{signal:r}:{}}),Iht=async(e,t)=>{try{return await ce.get(`/api/v0/bundles/?q=${e}`,{withCredentials:!0,headers:{Authorization:`Bearer ${t}`}})}catch(r){return console.log("Error, fetching offers failed",r),r.request}},Oht=
+--------------------------------------------------------------------------------
+[021] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : CONST/REF
+      FUNCIÓN : s5
+      RUTA    : /api/v0/commands/
+      RAW     : /api/v0/commands/
+      CONTEXTO: ole.log("Error, fetching offers failed",r),r.request}},Oht={getBundles:P2e,search:Iht},s5="/api/v0/commands/",Anr=({bearerToken:e,params:t,signal:r})=>ce({data:{src:t.src,dst:t.dst,instance_id:t.instanceId,selected:t.cloudConnectionId,transfer:t.tra
+--------------------------------------------------------------------------------
+[022] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : DELETE
+      FUNCIÓN : Pht
+      RUTA    : /api/v0/commands/copy_direct/
+      RAW     : `${s5}copy_direct/`
+      CONTEXTO: on/json",Authorization:`Bearer ${t}`}}),Pht=async(e,t)=>ce.delete(`${s5}copy_direct/`,{data:{client_id:"me",dst_id:e},headers:{"Content-Type":"application/json",Authorization:`Bearer ${t}`}}),Fht=async(e,t,r)=>await ce.put(`${s5}reset_apikey/`,{admin_session:r,reset_key:e},{headers:{Authori
+--------------------------------------------------------------------------------
+[023] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : Uht
+      RUTA    : /api/v0/commands/copy_direct/
+      RAW     : `${s5}copy_direct/`
+      CONTEXTO: headers:{Authorization:`Bearer ${t}`}}),Uht=async({src:e,dst:t,src_path:r,dst_path:n,currentApiKey:a,copyMode:i,client_context:s})=>fetch(`${s5}copy_direct/`,{body:JSON.stringify({client_id:"me",src_id:e,dst_id:t,...i==="Container"?{src_path:r,dst_path:n}:{},...s?{client_context:s}:{}}),headers:{"content-type":"application/json",Authorization:`Bearer ${a}`},method:"PUT",cache:"no-cach
+--------------------------------------------------------------------------------
+[024] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : Nht
+      RUTA    : /api/v0/docker/
+      RAW     : /api/v0/docker/
+      CONTEXTO: piKey:Fht,rsync:Uht,cancelCopy:Aht,cancelSync:Pht,getCopySize:Dht,transferCredit:Hht},Nht="/api/v0/docker/",QF="/api/v1/templates/",Bht=async(e,t)=>await ce.get(`${Nht}tags/?repo=${e}`,{headers:{Authorization:`Bearer ${t}`}}),jht=async(e,t,r,n={})
+--------------------------------------------------------------------------------
+[025] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : Xx
+      RUTA    : /api/v0/endptjobs/
+      RAW     : /api/v0/endptjobs/
+      CONTEXTO: .a})).data,F2e={getTags:Bht,fetchPublicTags:jht,fetchPrivateTags:zht,validateAuth:Zht},Xx="/api/v0/endptjobs/",qht="prod",Qx=`?autoscaler_instance=${qht}`,JF="https://run.vast.ai",Wht=async e=>await ce.get(`${Xx}${Qx}`,{headers:{Authorization:`Bearer
+--------------------------------------------------------------------------------
+[026] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : _Nt
+      RUTA    : /api/v0/gpu_types/
+      RAW     : /api/v0/gpu_types/
+      CONTEXTO: C.offerId):""})})]})]}):m(Qe,{})]}):m(Qe,{})]})},_Nt=async()=>{const{data:e}=await ce.get("/api/v0/gpu_types/",{params:{status:"active"}});return Array.isArray(e==null?void 0:e.gpu_types)?e.gpu_types:[]},Zde=()=>bn({queryKey:["gpuTypes"],queryFn:asyn
+--------------------------------------------------------------------------------
+[027] ARCHIVO : 4816-7fc40923c1729c66_1640dc42ef.js
+      MÉTODO  : CONST/REF
+      FUNCIÓN : b
+      RUTA    : /api/v0/gpu_types/?status=active
+      RAW     : /api/v0/gpu_types/?status=active
+      CONTEXTO: _types array");return u(m.gpu_types)},b=()=>{let{data:a}=(0,e.Ay)("gpu-types-index",()=>t("/api/v0/gpu_types/?status=active"),{revalidateOnFocus:!1,dedupingInterval:864e5,shouldRetryOnError:!1,fallbackData:p});return a||{}},g=()=>{let a=b();return i.U.map(n=>{let 
+--------------------------------------------------------------------------------
+[028] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : U2e
+      RUTA    : /api/v0/host/
+      RAW     : /api/v0/host/
+      CONTEXTO: emt={get:Wht,del:Ght,create:Kht,update:Yht,getMetrics:Xht,getWorkers:Qht,getLogs:Jht},U2e="/api/v0/host/",tmt=({bearerToken:e,signal:t})=>ce.get(`${U2e}sla_ask_allowed/`,{headers:{Authorization:`Bearer ${e}`},signal:t}),rmt=({bearerToken:e,param
+--------------------------------------------------------------------------------
+[029] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : tmt
+      RUTA    : /api/v0/host/sla_ask_allowed/
+      RAW     : `${U2e}sla_ask_allowed/`
+      CONTEXTO: rs:Qht,getLogs:Jht},U2e="/api/v0/host/",tmt=({bearerToken:e,signal:t})=>ce.get(`${U2e}sla_ask_allowed/`,{headers:{Authorization:`Bearer ${e}`},signal:t}),rmt=({bearerToken:e,params:t,signal:r})=>ce.get(`${U2e}sla_backtest/`,{headers:{Authorization:`Bear
+--------------------------------------------------------------------------------
+[030] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : rmt
+      RUTA    : /api/v0/host/sla_backtest/
+      RAW     : `${U2e}sla_backtest/`
+      CONTEXTO: Authorization:`Bearer ${e}`},signal:t}),rmt=({bearerToken:e,params:t,signal:r})=>ce.get(`${U2e}sla_backtest/`,{headers:{Authorization:`Bearer ${e}`},params:t,signal:r,suppressGlobalErrorNotification:!0}),nmt={getSlaAskAllowed:tmt,getSlaBacktest:rmt},amt=({bearerToken:e})=>ce({method:"post",url:"/api/v1
+--------------------------------------------------------------------------------
+[031] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : CONST/REF
+      FUNCIÓN : H2e
+      RUTA    : /api/v0/instances
+      RAW     : /api/v0/instances
+      CONTEXTO: ewsletterSubscription:smt,getMarketingSubscription:lmt,getNewsletterSubscription:cmt},H2e="/api/v0/instances",dmt=({bearerToken:e,params:t,signal:r})=>ce({data:{path:t.path,dirs_only:t.dirsOnly??!1},headers:{Authorization:`Bearer ${e}`,"Content-Type
+--------------------------------------------------------------------------------
+[032] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : gmt
+      RUTA    : /api/v0/instances/
+      RAW     : `${ti}`
+      CONTEXTO: oid 0:r.data)==null?void 0:n.instances},gmt=async e=>{const t=await ce.get(`${ti}`,{withCredentials:!0,headers:{Authorization:`Bearer ${e}`}});return{status:t.status,result:t.data}},V2e=async({currentApiKey:e,params:t={},signal:r})=>ce({metho
+--------------------------------------------------------------------------------
+[033] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : ti
+      RUTA    : /api/v0/instances/
+      RAW     : /api/v0/instances/
+      CONTEXTO: ngs/${t.requestId}/`}),pmt={createDirectoryListing:dmt,getDirectoryListingRequest:fmt},ti="/api/v0/instances/",hmt="/api/v1/instances/",mmt=async(e,t)=>{var n;const r=await ce.get(`${ti}/${e}/`,{withCredentials:!0,headers:{Authorization:`Bearer ${t}`
+--------------------------------------------------------------------------------
+[034] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : Mmt
+      RUTA    : /api/v0/instances/${e}/
+      RAW     : /api/v0/instances/${e}/
+      CONTEXTO: ent-Type":"application/json",Authorization:`Bearer ${t}`}}),Mmt=async(e,t,r)=>await fetch(`/api/v0/instances/${e}/`,{body:JSON.stringify({label:t}),headers:{Authorization:`Bearer ${r}`},method:"PUT"}),Tmt=Tr(async(e,t)=>await ce.get(`${ti}${e}/ssh/`,{head
+--------------------------------------------------------------------------------
+[035] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : Emt
+      RUTA    : /api/v0/instances/balance/${e}/
+      RAW     : /api/v0/instances/balance/${e}/
+      CONTEXTO: tent-Type":"application/json",Authorization:`Bearer ${t}`}}),Emt=async(e,t)=>await ce.get(`/api/v0/instances/balance/${e}/`,{headers:{"Content-Type":"application/json",Authorization:`Bearer ${t}`}}),kmt=async(e,t)=>await ce.put(`${ti}reboot/${e}/`,null,{headers:{
+--------------------------------------------------------------------------------
+[036] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : PUT
+      FUNCIÓN : Omt
+      RUTA    : /api/v0/instances/recycle/${e}/
+      RAW     : `${ti}recycle/${e}/`
+      CONTEXTO: this.name="InstanceRecycleError"}}const Omt=async(e,t)=>{const r=await ce.put(`${ti}recycle/${e}/`,{instance_id:e},{headers:{"Content-Type":"application/json",Authorization:`Bearer ${t}`}});if(!r.data.success)throw new N2e(r.data.msg);return r},Amt={getInstance:mmt,getInstances:gmt,getIns
+--------------------------------------------------------------------------------
+[037] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : POST
+      FUNCIÓN : jn
+      RUTA    : /api/v0/machines/
+      RAW     : /api/v0/machines/
+      CONTEXTO: nectSSH:Lmt,addSSH:Rmt,removeSSH:$mt,count:vmt,updateInstance:Imt,recycleInstance:Omt},jn="/api/v0/machines/",Pmt=async(e,t)=>{const r={machine_ids:e};return await ce.post(`${jn}maintenances/`,r,{headers:{Accept:"application/json",Authorization:`Bea
+--------------------------------------------------------------------------------
+[038] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : PUT
+      FUNCIÓN : Dmt
+      RUTA    : /api/v0/machines/create_asks/
+      RAW     : `${jn}create_asks/`
+      CONTEXTO: o-cache",Authorization:`Bearer ${t}`}}),Dmt=async(e,t)=>{const r=await ce.put(`${jn}create_asks/`,e,{headers:{Authorization:`Bearer ${t}`}});return r==null?void 0:r.data},Hmt=async(e,t,r)=>(await ce.put(`${jn}bulk_create_asks/`,{...e,machin
+--------------------------------------------------------------------------------
+[039] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : POST
+      FUNCIÓN : YF
+      RUTA    : /api/v0/mailchimp/
+      RAW     : /api/v0/mailchimp/
+      CONTEXTO: },ZY=()=>{Wx.update(e=>{e.message="",e.open=!1,e.persist=!1})},Jpt=Bo("snackBarStore"),YF="/api/v0/mailchimp/",XF="e04ab4f5fd",eht=async(e,t,r)=>{try{await ce.post(`${YF}audience/${XF}/`,{email:e,status:t},{headers:{Authorization:`Bearer ${r}`,"Conte
+--------------------------------------------------------------------------------
+[040] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : E0e
+      RUTA    : /api/v0/model_library/
+      RAW     : /api/v0/model_library/
+      CONTEXTO: );if(!(!t||!r))return{parameters:(e==null?void 0:e.parameters)??{},call:t,pricing:r}},E0e="/api/v0/model_library/",GTt=async({signal:e}={})=>{const{data:t}=await ce.get(E0e,{signal:e});return Array.isArray(t==null?void 0:t.models)?t.models.map(r=>{var a;
+--------------------------------------------------------------------------------
+[041] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : PUT
+      FUNCIÓN : Y2e
+      RUTA    : /api/v0/network_volumes/
+      RAW     : /api/v0/network_volumes/
+      CONTEXTO: ers:{Authorization:`Bearer ${e}`}}),Y2e=({bearerToken:e,payload:t})=>ce({method:"put",url:"/api/v0/network_volumes/",data:t,headers:{Authorization:`Bearer ${e}`}}),X2e=({bearerToken:e,payload:t})=>ce({method:"delete",url:"/api/v0/volumes/",data:t,headers:{
+--------------------------------------------------------------------------------
+[042] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : POST
+      FUNCIÓN : Q2e
+      RUTA    : /api/v0/network_volumes/search/
+      RAW     : /api/v0/network_volumes/search/
+      CONTEXTO: orization:`Bearer ${e}`}}),Q2e=({bearerToken:e,params:t,signal:r})=>ce({method:"post",url:"/api/v0/network_volumes/search/",data:t,headers:{Authorization:`Bearer ${e}`},signal:r}),J2e=({bearerToken:e,params:t,signal:r})=>ce({method:"get",url:"/api/v0/volumes/",pa
+--------------------------------------------------------------------------------
+[043] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : POST
+      FUNCIÓN : x
+      RUTA    : /api/v0/oauth/
+      RAW     : /api/v0/oauth/
+      CONTEXTO: cha.execute(ry,{action:"submit"}).then(w).catch(_)})});var x=await this.handle_user_fetch("/api/v0/oauth/",{method:"POST",body:JSON.stringify({code:t,provider:r,state:n,captcha:v,host_only:this.state.initialAccountType==="Host",gclid:a,rdt_cid:i,
+--------------------------------------------------------------------------------
+[044] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : POST
+      FUNCIÓN : a
+      RUTA    : /api/v0/oauth/
+      RAW     : /api/v0/oauth/
+      CONTEXTO: captcha.execute(ry,{action:"submit"}).then(i).catch(s)})}),a=await this.handle_user_fetch("/api/v0/oauth/",{method:"POST",body:JSON.stringify({link_token:t,password:r,captcha:n}),headers:{"content-type":"application/json"},cache:"no-cache",creden
+--------------------------------------------------------------------------------
+[045] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : e
+      RUTA    : /api/v0/oauth/${e}/
+      RAW     : /api/v0/oauth/${e}/
+      CONTEXTO: ce.get(`${an}current/`,{headers:{Authorization:`Bearer ${e}`}}),t6t=async e=>await ce.get(`/api/v0/oauth/${e}/`),r6t=async(e,t,r)=>await ce.get(`${an}${e}/templates/${t}/`,{headers:{"Content-Type":"application/json",Authorization:`Bearer ${r}`}}),n6t=
+--------------------------------------------------------------------------------
+[046] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : j2e
+      RUTA    : /api/v0/oauth/connect-discord/
+      RAW     : /api/v0/oauth/connect-discord/
+      CONTEXTO: n:`Bearer ${e}`},signal:t}),j2e=({bearerToken:e,params:t,signal:r})=>ce({method:"get",url:"/api/v0/oauth/connect-discord/",params:t,headers:{Authorization:`Bearer ${e}`},signal:r}),igt=({bearerToken:e,params:t,signal:r})=>ce({method:"get",url:"/api/v0/oauth/disc
+--------------------------------------------------------------------------------
+[047] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : igt
+      RUTA    : /api/v0/oauth/disconnect-discord/
+      RAW     : /api/v0/oauth/disconnect-discord/
+      CONTEXTO: n:`Bearer ${e}`},signal:r}),igt=({bearerToken:e,params:t,signal:r})=>ce({method:"get",url:"/api/v0/oauth/disconnect-discord/",params:t,headers:{Authorization:`Bearer ${e}`},signal:r}),ogt={createDiscordConnection:j2e,deleteDiscordConnection:igt,getGithubEmail:ngt},
+--------------------------------------------------------------------------------
+[048] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : agt
+      RUTA    : /api/v0/oauth/start-discord-oauth/
+      RAW     : /api/v0/oauth/start-discord-oauth/
+      CONTEXTO: >await ce.get(`/api/v0/oauth/${e}/`),agt=({bearerToken:e,signal:t})=>ce({method:"get",url:"/api/v0/oauth/start-discord-oauth/",headers:{Authorization:`Bearer ${e}`},signal:t}),j2e=({bearerToken:e,params:t,signal:r})=>ce({method:"get",url:"/api/v0/oauth/connect-disco
+--------------------------------------------------------------------------------
+[049] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : rgt
+      RUTA    : /api/v0/oauth/state
+      RAW     : "/api/v0/oauth/state"
+      CONTEXTO: lfTestLogs:jmt,getMachineContracts:zmt},rgt=async()=>{const e=()=>ce.get("/api/v0/oauth/state",{withCredentials:!0});try{return(await e()).data}catch{return await new Promise(t=>setTimeout(t,300)),(await e()).data}},
+--------------------------------------------------------------------------------
+[050] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : e
+      RUTA    : /api/v0/oauth/state
+      RAW     : /api/v0/oauth/state
+      CONTEXTO: ces:egt,requestSelfTestLogs:jmt,getMachineContracts:zmt},rgt=async()=>{const e=()=>ce.get("/api/v0/oauth/state",{withCredentials:!0});try{return(await e()).data}catch{return await new Promise(t=>setTimeout(t,300)),(await e()).data}},ngt=async e=>await
+--------------------------------------------------------------------------------
+[051] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : e
+      RUTA    : /api/v0/referral/${e}/
+      RAW     : /api/v0/referral/${e}/
+      CONTEXTO: wait ce.get(`https://s3.amazonaws.com/public.vast.ai/readme/${e}.md`),Z8t=async e=>ce.put(`/api/v0/referral/${e}/`,{},{headers:{"Content-Type":"application/json"}}),q8t={stripeConnectRedirect:V8t,stripeConnectReturn:N8t,testJupyterPort:j8t,getViteReadme:
+--------------------------------------------------------------------------------
+[052] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : PUT
+      FUNCIÓN : Z8t
+      RUTA    : /api/v0/referral/${e}/
+      RAW     : `/api/v0/referral/${e}/`
+      CONTEXTO: aws.com/public.vast.ai/readme/${e}.md`),Z8t=async e=>ce.put(`/api/v0/referral/${e}/`,{},{headers:{"Content-Type":"application/json"}}),q8t={stripeConnectRedirect:V8t,stripeConnectReturn:N8t,testJupyterPort:j8t,getViteReadme:z8t,refer:
+--------------------------------------------------------------------------------
+[053] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : Um
+      RUTA    : /api/v0/secrets/
+      RAW     : /api/v0/secrets/
+      CONTEXTO: ss:t},dgt=(e,t)=>!yl(e)||yl(t)?t:t.includes(hp)?t.replace(hp,""):hp.startsWith(t)?"":t,Um="/api/v0/secrets/",fgt=async e=>{var n;const t=await ce.get(Um,{headers:{Authorization:`Bearer ${e}`}}),r=cgt((n=t.data)==null?void 0:n.secrets);return{...t,d
+--------------------------------------------------------------------------------
+[054] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : CONST/REF
+      FUNCIÓN : ygt
+      RUTA    : /api/v0/serverless/
+      RAW     : /api/v0/serverless/
+      CONTEXTO: {getSecrets:fgt,createSecret:pgt,createSecrets:hgt,updateSecret:mgt,deleteSecret:ggt},ygt="/api/v0/serverless/",vgt=e=>!e||e.length<2?[]:e.reduce((r,n,a)=>{if(a===0)return r;const i=e[a-1],s=Number(n.value)-Number(i.value);return n.timestamp-i.timesta
+--------------------------------------------------------------------------------
+[055] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : _gt
+      RUTA    : /api/v0/serverless/price_estimate/
+      RAW     : /api/v0/serverless/price_estimate/
+      CONTEXTO: nse)==null?void 0:u.status)===404)return{results:{}};throw d}},wgt={fetchMetrics:bgt},_gt="/api/v0/serverless/price_estimate/",xgt=async(e,t)=>await ce.get(_gt,{params:e,headers:{Authorization:`Bearer ${t}`}}),Sgt={get:xgt},Egt="/api/v0/",kgt=async(e,t,r,n,a)=>{cons
+--------------------------------------------------------------------------------
+[056] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : e
+      RUTA    : /api/v0/ssh/
+      RAW     : /api/v0/ssh/
+      CONTEXTO: rization:`Bearer ${t}`},params:{query:e,select_filters:{}}}),a6t=Tr(async e=>await ce.get("/api/v0/ssh/",{headers:{"Content-Type":"application/json",Authorization:`Bearer ${e}`}}),{endpoint:"sshKeys",interval:1e3}),i6t=Tr(async(e,t)=>{const r={
+--------------------------------------------------------------------------------
+[057] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : POST
+      FUNCIÓN : r
+      RUTA    : /api/v0/ssh/
+      RAW     : /api/v0/ssh/
+      CONTEXTO: int:"sshKeys",interval:1e3}),i6t=Tr(async(e,t)=>{const r={ssh_key:e};return await ce.post("/api/v0/ssh/",r,{headers:{"Content-Type":"application/json",Authorization:`Bearer ${t}`}})},{endpoint:"sshKeys",interval:1e3}),o6t=async(e,t,r)=>{const n
+--------------------------------------------------------------------------------
+[058] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : DELETE
+      FUNCIÓN : s6t
+      RUTA    : /api/v0/ssh/${e}/
+      RAW     : /api/v0/ssh/${e}/
+      CONTEXTO: -Type":"application/json",Authorization:`Bearer ${r}`}})},s6t=async(e,t)=>await ce.delete(`/api/v0/ssh/${e}/`,{headers:{"Content-Type":"application/json",Authorization:`Bearer ${t}`}}),l6t=async(e,t,r)=>await ce.put(`${an}${t}/`,{email:e},{headers:{
+--------------------------------------------------------------------------------
+[059] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : PUT
+      FUNCIÓN : n
+      RUTA    : /api/v0/ssh/${e}/
+      RAW     : /api/v0/ssh/${e}/
+      CONTEXTO: :"sshKeys",interval:1e3}),o6t=async(e,t,r)=>{const n={id:e,ssh_key:t};return await ce.put(`/api/v0/ssh/${e}/`,n,{headers:{"Content-Type":"application/json",Authorization:`Bearer ${r}`}})},s6t=async(e,t)=>await ce.delete(`/api/v0/ssh/${e}/`,{headers:
+--------------------------------------------------------------------------------
+[060] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : Tgt
+      RUTA    : /api/v0/stripe-connect-disconnect/
+      RAW     : /api/v0/stripe-connect-disconnect/
+      CONTEXTO: horization:`Bearer ${e}`},signal:r}),Tgt=({bearerToken:e,signal:t})=>ce({method:"get",url:"/api/v0/stripe-connect-disconnect/",headers:{Authorization:`Bearer ${e}`},signal:t}),Lgt=async e=>await ce.get("/api/v0/stripe-connect-redirect/",{headers:{Authorization:`Bear
+--------------------------------------------------------------------------------
+[061] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : e
+      RUTA    : /api/v0/stripe-connect-redirect/
+      RAW     : /api/v0/stripe-connect-redirect/
+      CONTEXTO: ",url:"/api/v1/counts/",headers:{Authorization:`Bearer ${e}`}}),V8t=async e=>await ce.get("/api/v0/stripe-connect-redirect/",{headers:{Authorization:`Bearer ${e}`}}),N8t=async(e,t)=>await ce.get(`/api/v0/stripe-connect-return/${e}/`,{headers:{Authorization:`Bearer
+--------------------------------------------------------------------------------
+[062] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : N8t
+      RUTA    : /api/v0/stripe-connect-return/${e}/
+      RAW     : /api/v0/stripe-connect-return/${e}/
+      CONTEXTO: -connect-redirect/",{headers:{Authorization:`Bearer ${e}`}}),N8t=async(e,t)=>await ce.get(`/api/v0/stripe-connect-return/${e}/`,{headers:{Authorization:`Bearer ${t}`}}),B8t="https://49xbmauqj3.execute-api.us-east-1.amazonaws.com/prod/juptester_lambda1",j8t=async e=>a
+--------------------------------------------------------------------------------
+[063] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : Z2e
+      RUTA    : /api/v0/stripe-connect-start/
+      RAW     : /api/v0/stripe-connect-start/
+      CONTEXTO: `}})},Mgt={getInvoices:kgt},Z2e=({bearerToken:e,params:t,signal:r})=>ce({method:"get",url:"/api/v0/stripe-connect-start/",params:t,headers:{Authorization:`Bearer ${e}`},signal:r}),Tgt=({bearerToken:e,signal:t})=>ce({method:"get",url:"/api/v0/stripe-connect-disc
+--------------------------------------------------------------------------------
+[064] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : POST
+      FUNCIÓN : Rgt
+      RUTA    : /api/v0/stripe/attach-payment-method/
+      RAW     : /api/v0/stripe/attach-payment-method/
+      CONTEXTO: onnect-redirect/",{headers:{Authorization:`Bearer ${e}`}}),Rgt=async(e,t)=>(await ce.post("/api/v0/stripe/attach-payment-method/",{paymentMethodId:e},{headers:{Authorization:`Bearer ${t}`,"Content-Type":"application/json"},suppressGlobalErrorNotification:!0})).data,$gt
+--------------------------------------------------------------------------------
+[065] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : POST
+      FUNCIÓN : Igt
+      RUTA    : /api/v0/stripe/confirm-payment-status/
+      RAW     : "/api/v0/stripe/confirm-payment-status/"
+      CONTEXTO: /json"}});return a==null?void 0:a.data},Igt=async(e,t)=>{await ce.post("/api/v0/stripe/confirm-payment-status/",{payment_intent:e},{headers:{Authorization:`Bearer ${t}`,"Content-Type":"application/json"}})},Ogt={getPayoutOnboardingLink:Z2e,redirect:Lgt,attachPaymentMethod:Rgt,paymentIntent:$gt,confirmPay
+--------------------------------------------------------------------------------
+[066] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : POST
+      FUNCIÓN : $gt
+      RUTA    : /api/v0/stripe/payment-intent/
+      RAW     : "/api/v0/stripe/payment-intent/"
+      CONTEXTO: pressGlobalErrorNotification:!0})).data,$gt=async(e,t,r,n)=>{const a=await ce.post("/api/v0/stripe/payment-intent/",{paymentMethodId:e,amount:t,saveCard:r},{headers:{Authorization:`Bearer ${n}`,"Content-Type":"application/json"}});return a==null?void 0:a.data},Igt=async(e,t)=>{await ce.post("/api/v0/stripe/confirm-payment-status
+--------------------------------------------------------------------------------
+[067] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : POST
+      FUNCIÓN : a
+      RUTA    : /api/v0/stripe/payment-intent/
+      RAW     : /api/v0/stripe/payment-intent/
+      CONTEXTO: n"},suppressGlobalErrorNotification:!0})).data,$gt=async(e,t,r,n)=>{const a=await ce.post("/api/v0/stripe/payment-intent/",{paymentMethodId:e,amount:t,saveCard:r},{headers:{Authorization:`Bearer ${n}`,"Content-Type":"application/json"}});return a==null?void 0:a.
+--------------------------------------------------------------------------------
+[068] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : DELETE
+      FUNCIÓN : e
+      RUTA    : /api/v0/team/
+      RAW     : /api/v0/team/
+      CONTEXTO: ("/api/v0/team/",r,{headers:{Authorization:`Bearer ${t}`}})},Fgt=async e=>await ce.delete("/api/v0/team/",{headers:{Authorization:`Bearer ${e}`}}),Ugt=async(e,t,r)=>{const n={new_team_owner_id:e,delete_billing:t};return await ce.put("/api/v0/tea
+--------------------------------------------------------------------------------
+[069] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : POST
+      FUNCIÓN : n
+      RUTA    : /api/v0/team/
+      RAW     : /api/v0/team/
+      CONTEXTO: ment:Igt},Agt=async(e,t,r)=>{const n={team_name:e,transfer_credit:t};return await ce.post("/api/v0/team/",n,{headers:{Authorization:`Bearer ${r}`}})},Pgt=async(e,t)=>{const r={team_name:e};return await ce.put("/api/v0/team/",r,{headers:{Authoriz
+--------------------------------------------------------------------------------
+[070] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : PUT
+      FUNCIÓN : r
+      RUTA    : /api/v0/team/
+      RAW     : /api/v0/team/
+      CONTEXTO: uthorization:`Bearer ${r}`}})},Pgt=async(e,t)=>{const r={team_name:e};return await ce.put("/api/v0/team/",r,{headers:{Authorization:`Bearer ${t}`}})},Fgt=async e=>await ce.delete("/api/v0/team/",{headers:{Authorization:`Bearer ${e}`}}),Ugt=async
+--------------------------------------------------------------------------------
+[071] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : e
+      RUTA    : /api/v0/team/apikeys/
+      RAW     : /api/v0/team/apikeys/
+      CONTEXTO: api/v0/team/sessions/",{headers:{Authorization:`Bearer ${e}`}}),jgt=async e=>await ce.get("/api/v0/team/apikeys/",{headers:{Authorization:`Bearer ${e}`}}),zgt=async e=>await ce.get("/api/v0/team/balances/",{headers:{Authorization:`Bearer ${e}`}}),Zgt=as
+--------------------------------------------------------------------------------
+[072] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : e
+      RUTA    : /api/v0/team/balances/
+      RAW     : /api/v0/team/balances/
+      CONTEXTO: /api/v0/team/apikeys/",{headers:{Authorization:`Bearer ${e}`}}),zgt=async e=>await ce.get("/api/v0/team/balances/",{headers:{Authorization:`Bearer ${e}`}}),Zgt=async(e,t,r)=>{const n={name:e,permissions:t};return await ce.post("/api/v0/team/roles/",n,{he
+--------------------------------------------------------------------------------
+[073] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : POST
+      FUNCIÓN : n
+      RUTA    : /api/v0/team/invite/
+      RAW     : /api/v0/team/invite/
+      CONTEXTO: ization:`Bearer ${t}`}}),Hgt=async(e,t,r)=>{const n={email:e,role:t};return await ce.post("/api/v0/team/invite/",n,{headers:{Authorization:`Bearer ${r}`}})},Vgt=async e=>await ce.get("/api/v0/team/roles-full/",{headers:{Authorization:`Bearer ${e}`}}),N
+--------------------------------------------------------------------------------
+[074] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : cht
+      RUTA    : /api/v0/team/invite/${e}/
+      RAW     : /api/v0/team/invite/${e}/
+      CONTEXTO: >ce.get(`${iht}readme/${e}.md`),lht={logs:oht,getReadme:sht},cht=async(e,t)=>await ce.get(`/api/v0/team/invite/${e}/`,{headers:{Authorization:`Bearer ${t}`}}),uht={acceptInvitation:cht},dht=async(e,t,r)=>await ce.put(`/api/v0/asks/${e}/`,t,{headers:{"Conten
+--------------------------------------------------------------------------------
+[075] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : Dgt
+      RUTA    : /api/v0/team/invite/${e}/
+      RAW     : /api/v0/team/invite/${e}/
+      CONTEXTO: /team/transfer/",n,{headers:{Authorization:`Bearer ${r}`}})},Dgt=async(e,t)=>await ce.get(`/api/v0/team/invite/${e}/`,{headers:{Authorization:`Bearer ${t}`}}),Hgt=async(e,t,r)=>{const n={email:e,role:t};return await ce.post("/api/v0/team/invite/",n,{headers
+--------------------------------------------------------------------------------
+[076] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : e
+      RUTA    : /api/v0/team/members/
+      RAW     : /api/v0/team/members/
+      CONTEXTO: i/v0/team/roles-full/",{headers:{Authorization:`Bearer ${e}`}}),Ngt=async e=>await ce.get("/api/v0/team/members/",{headers:{Authorization:`Bearer ${e}`}}),Bgt=async e=>await ce.get("/api/v0/team/sessions/",{headers:{Authorization:`Bearer ${e}`}}),jgt=as
+--------------------------------------------------------------------------------
+[077] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : DELETE
+      FUNCIÓN : Xgt
+      RUTA    : /api/v0/team/members/${e}/
+      RAW     : /api/v0/team/members/${e}/
+      CONTEXTO: {n.toString()}`,{headers:{Authorization:`Bearer ${r}`}})},Xgt=async(e,t)=>await ce.delete(`/api/v0/team/members/${e}/`,{headers:{Authorization:`Bearer ${t}`}}),Qgt={createTeam:Agt,updateTeam:Pgt,deleteTeam:Fgt,transferTeam:Ugt,sendInvitation:Hgt,acceptInvita
+--------------------------------------------------------------------------------
+[078] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : POST
+      FUNCIÓN : n
+      RUTA    : /api/v0/team/members/${e}/roles/
+      RAW     : /api/v0/team/members/${e}/roles/
+      CONTEXTO: :{Authorization:`Bearer ${t}`}}),Ggt=async(e,t,r)=>{const n={role:t};return await ce.post(`/api/v0/team/members/${e}/roles/`,n,{headers:{Authorization:`Bearer ${r}`}})},Kgt=async(e,t,r)=>{const n={member_id:e,role_id:t};return await ce.put(`/api/v0/team/members/${
+--------------------------------------------------------------------------------
+[079] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : PUT
+      FUNCIÓN : n
+      RUTA    : /api/v0/team/members/${e}/roles/
+      RAW     : /api/v0/team/members/${e}/roles/
+      CONTEXTO: :`Bearer ${r}`}})},Kgt=async(e,t,r)=>{const n={member_id:e,role_id:t};return await ce.put(`/api/v0/team/members/${e}/roles/`,n,{headers:{Authorization:`Bearer ${r}`}})},Ygt=async(e,t,r)=>{const n=new URLSearchParams;return n.append("role",t),await ce.delete(`/api/
+--------------------------------------------------------------------------------
+[080] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : e
+      RUTA    : /api/v0/team/roles-full/
+      RAW     : /api/v0/team/roles-full/
+      CONTEXTO: pi/v0/team/invite/",n,{headers:{Authorization:`Bearer ${r}`}})},Vgt=async e=>await ce.get("/api/v0/team/roles-full/",{headers:{Authorization:`Bearer ${e}`}}),Ngt=async e=>await ce.get("/api/v0/team/members/",{headers:{Authorization:`Bearer ${e}`}}),Bgt=asy
+--------------------------------------------------------------------------------
+[081] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : POST
+      FUNCIÓN : n
+      RUTA    : /api/v0/team/roles/
+      RAW     : /api/v0/team/roles/
+      CONTEXTO: n:`Bearer ${e}`}}),Zgt=async(e,t,r)=>{const n={name:e,permissions:t};return await ce.post("/api/v0/team/roles/",n,{headers:{Authorization:`Bearer ${r}`}})},qgt=async(e,t,r)=>await ce.put(`/api/v0/team/roles/${e}/`,t,{headers:{Authorization:`Bearer ${r
+--------------------------------------------------------------------------------
+[082] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : DELETE
+      FUNCIÓN : Wgt
+      RUTA    : /api/v0/team/roles/${e}/
+      RAW     : /api/v0/team/roles/${e}/
+      CONTEXTO: m/roles/${e}/`,t,{headers:{Authorization:`Bearer ${r}`}}),Wgt=async(e,t)=>await ce.delete(`/api/v0/team/roles/${e}/`,{headers:{Authorization:`Bearer ${t}`}}),Ggt=async(e,t,r)=>{const n={role:t};return await ce.post(`/api/v0/team/members/${e}/roles/`,n,{hea
+--------------------------------------------------------------------------------
+[083] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : PUT
+      FUNCIÓN : qgt
+      RUTA    : /api/v0/team/roles/${e}/
+      RAW     : /api/v0/team/roles/${e}/
+      CONTEXTO: 0/team/roles/",n,{headers:{Authorization:`Bearer ${r}`}})},qgt=async(e,t,r)=>await ce.put(`/api/v0/team/roles/${e}/`,t,{headers:{Authorization:`Bearer ${r}`}}),Wgt=async(e,t)=>await ce.delete(`/api/v0/team/roles/${e}/`,{headers:{Authorization:`Bearer ${t}`
+--------------------------------------------------------------------------------
+[084] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : e
+      RUTA    : /api/v0/team/sessions/
+      RAW     : /api/v0/team/sessions/
+      CONTEXTO: /api/v0/team/members/",{headers:{Authorization:`Bearer ${e}`}}),Bgt=async e=>await ce.get("/api/v0/team/sessions/",{headers:{Authorization:`Bearer ${e}`}}),jgt=async e=>await ce.get("/api/v0/team/apikeys/",{headers:{Authorization:`Bearer ${e}`}}),zgt=asy
+--------------------------------------------------------------------------------
+[085] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : PUT
+      FUNCIÓN : n
+      RUTA    : /api/v0/team/transfer/
+      RAW     : /api/v0/team/transfer/
+      CONTEXTO: }}),Ugt=async(e,t,r)=>{const n={new_team_owner_id:e,delete_billing:t};return await ce.put("/api/v0/team/transfer/",n,{headers:{Authorization:`Bearer ${r}`}})},Dgt=async(e,t)=>await ce.get(`/api/v0/team/invite/${e}/`,{headers:{Authorization:`Bearer ${t}`}
+--------------------------------------------------------------------------------
+[086] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : WY
+      RUTA    : /api/v0/telemetry/token/
+      RAW     : "/api/v0/telemetry/token/"
+      CONTEXTO: ,ICt=e=>new Promise(t=>setTimeout(t,e)),WY=e=>ce.get("/api/v0/telemetry/token/",{headers:{Authorization:`Bearer ${e.apiKey}`},suppressGlobalErrorNotification:!0}),OCt=async e=>{let t;try{t=await WY(e)}catch(n){const a=$Ct(n);if(a===null)throw n;await ICt(a),t=aw
+--------------------------------------------------------------------------------
+[087] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : e
+      RUTA    : /api/v0/telemetry/token/
+      RAW     : /api/v0/telemetry/token/
+      CONTEXTO: return t===null?null:Math.min(t,RCt)},ICt=e=>new Promise(t=>setTimeout(t,e)),WY=e=>ce.get("/api/v0/telemetry/token/",{headers:{Authorization:`Bearer ${e.apiKey}`},suppressGlobalErrorNotification:!0}),OCt=async e=>{let t;try{t=await WY(e)}catch(n){const a=$
+--------------------------------------------------------------------------------
+[088] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : n6t
+      RUTA    : /api/v0/template/
+      RAW     : /api/v0/template/
+      CONTEXTO: tent-Type":"application/json",Authorization:`Bearer ${r}`}}),n6t=async(e,t)=>await ce.get("/api/v0/template/",{headers:{"Content-Type":"application/json",Authorization:`Bearer ${t}`},params:{query:e,select_filters:{}}}),a6t=Tr(async e=>await ce.get(
+--------------------------------------------------------------------------------
+[089] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : POST
+      FUNCIÓN : q2e
+      RUTA    : /api/v0/template/
+      RAW     : /api/v0/template/
+      CONTEXTO: der",dir:"asc"},{col:"count_created",dir:"desc"}],r.select_filters={};break}return r},q2e="/api/v0/template/",W2e="/api/v1/template/",eCt=async(e,t)=>(await ce.post(`${q2e}`,e,{headers:{"Content-Type":"application/json",Authorization:`Bearer ${t}`}}
+--------------------------------------------------------------------------------
+[090] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : nCt
+      RUTA    : /api/v0/template/params
+      RAW     : /api/v0/template/params
+      CONTEXTO: (`${W2e}?${l.toString()}`,{headers:{Authorization:e?`Bearer ${e}`:void 0},signal:i})},nCt="/api/v0/template/params",aCt=async e=>(await ce.get(nCt,{headers:{Authorization:`Bearer ${e}`}})).data,iCt={saveTemplate:tCt,deleteTemplate:rCt,createTemplate:eCt,g
+--------------------------------------------------------------------------------
+[091] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : DELETE
+      FUNCIÓN : backup_code
+      RUTA    : /api/v0/tfa/
+      RAW     : /api/v0/tfa/
+      CONTEXTO: .secret&&(n.secret=r.secret),r.backup_code&&(n.backup_code=r.backup_code),await ce.delete("/api/v0/tfa/",{data:n,headers:Vs(t),...Ns})},CCt=async(e,t)=>{const r={};return t.verifyWithMethodId&&(r.tfa_method_id=t.verifyWithMethodId),t.tfa_method
+--------------------------------------------------------------------------------
+[092] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : DELETE
+      FUNCIÓN : e
+      RUTA    : /api/v0/tfa/
+      RAW     : /api/v0/tfa/
+      CONTEXTO: ("/api/v0/tfa/regen-backup-codes/",r,{headers:Vs(e),...Ns})},yCt=async e=>await ce.delete("/api/v0/tfa/",{headers:Vs(e),...Ns}),vCt={sendSmsTfa:oCt,resendSmsTfa:K2e,sendSmsCode:sCt,resendEmailCode:lCt,confirmNewTfaMethod:cCt,sendEmailTfa:uCt,au
+--------------------------------------------------------------------------------
+[093] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : POST
+      FUNCIÓN : a
+      RUTA    : /api/v0/tfa/
+      RAW     : /api/v0/tfa/
+      CONTEXTO: eady logged in");const i={secret:r,...n};t&&(i.code=t);var a=await this.handle_user_fetch("/api/v0/tfa/",{method:"POST",body:JSON.stringify(i),headers:{"content-type":"application/json"},cache:"no-cache",credentials:"include"});if(a.msg=="2fa_r
+--------------------------------------------------------------------------------
+[094] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : POST
+      FUNCIÓN : dCt
+      RUTA    : /api/v0/tfa/authorize-new-method/
+      RAW     : /api/v0/tfa/authorize-new-method/
+      CONTEXTO: wait ce.post("/api/v0/tfa/email/",{},{headers:Vs(e),...Ns}),dCt=async(e,t)=>await ce.post("/api/v0/tfa/authorize-new-method/",t,{headers:Vs(e),...Ns}),fCt=async(e,t)=>await ce.put("/api/v0/tfa/authorize-new-method/",t,{headers:Vs(e),...Ns}),pCt=async e=>await ce.ge
+--------------------------------------------------------------------------------
+[095] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : PUT
+      FUNCIÓN : fCt
+      RUTA    : /api/v0/tfa/authorize-new-method/
+      RAW     : /api/v0/tfa/authorize-new-method/
+      CONTEXTO: "/api/v0/tfa/authorize-new-method/",t,{headers:Vs(e),...Ns}),fCt=async(e,t)=>await ce.put("/api/v0/tfa/authorize-new-method/",t,{headers:Vs(e),...Ns}),pCt=async e=>await ce.get("/api/v0/tfa/status/",{headers:Vs(e),...Ns}),hCt=async e=>await ce.post("/api/v0/tfa/tot
+--------------------------------------------------------------------------------
+[096] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : POST
+      FUNCIÓN : label
+      RUTA    : /api/v0/tfa/confirm-new/
+      RAW     : /api/v0/tfa/confirm-new/
+      CONTEXTO: tfa_method&&(i.tfa_method=a.tfa_method),a!=null&&a.label&&(i.label=a.label),await ce.post("/api/v0/tfa/confirm-new/",i,{headers:Vs(n),...Ns})},uCt=async e=>await ce.post("/api/v0/tfa/email/",{},{headers:Vs(e),...Ns}),dCt=async(e,t)=>await ce.post("/api/v0/
+--------------------------------------------------------------------------------
+[097] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : POST
+      FUNCIÓN : e
+      RUTA    : /api/v0/tfa/email/
+      RAW     : /api/v0/tfa/email/
+      CONTEXTO: i/v0/tfa/sms/resend/",t,{headers:Vs(e.apiKey),...Ns})},sCt=K2e,lCt=async e=>await ce.post("/api/v0/tfa/email/",{secret:e},{withCredentials:!0}),cCt=async(e,t,r,n,a)=>{const i={code:e,secret:t};return r&&(i.phone_number=r),a!=null&&a.tfa_method&&(i.tf
+--------------------------------------------------------------------------------
+[098] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : POST
+      FUNCIÓN : r
+      RUTA    : /api/v0/tfa/email/
+      RAW     : /api/v0/tfa/email/
+      CONTEXTO: ctivate2fa:yCt,regenBackupCodes:CCt},bCt=async(e,t)=>{let r={code:e};return await ce.post("/api/v0/tfa/email/",r,{headers:{"content-type":"application/json",Authorization:`Bearer ${t}`}})},wCt={tfaEmail:bCt},_Ct=({bearerToken:e,payload:t})=>ce({metho
+--------------------------------------------------------------------------------
+[099] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : PUT
+      FUNCIÓN : backup_code
+      RUTA    : /api/v0/tfa/regen-backup-codes/
+      RAW     : /api/v0/tfa/regen-backup-codes/
+      CONTEXTO: ),t.secret&&(r.secret=t.secret),t.backup_code&&(r.backup_code=t.backup_code),await ce.put("/api/v0/tfa/regen-backup-codes/",r,{headers:Vs(e),...Ns})},yCt=async e=>await ce.delete("/api/v0/tfa/",{headers:Vs(e),...Ns}),vCt={sendSmsTfa:oCt,resendSmsTfa:K2e,sendSmsCo
+--------------------------------------------------------------------------------
+[100] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : POST
+      FUNCIÓN : secret
+      RUTA    : /api/v0/tfa/sms/
+      RAW     : /api/v0/tfa/sms/
+      CONTEXTO: const a={};return n?a.tfa_method_id=n:e&&(a.phone_number=e),r&&(a.secret=r),await ce.post("/api/v0/tfa/sms/",a,{headers:Vs(t),...Ns})},K2e=async e=>{const t={};return e.secret&&(t.secret=e.secret),e.phoneNumber&&(t.phone_number=e.phoneNumber),e.tfa
+--------------------------------------------------------------------------------
+[101] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : POST
+      FUNCIÓN : tfa_method_id
+      RUTA    : /api/v0/tfa/sms/resend/
+      RAW     : /api/v0/tfa/sms/resend/
+      CONTEXTO: .phone_number=e.phoneNumber),e.tfaMethodId&&(t.tfa_method_id=e.tfaMethodId),await ce.post("/api/v0/tfa/sms/resend/",t,{headers:Vs(e.apiKey),...Ns})},sCt=K2e,lCt=async e=>await ce.post("/api/v0/tfa/email/",{secret:e},{withCredentials:!0}),cCt=async(e,t,r,n
+--------------------------------------------------------------------------------
+[102] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : e
+      RUTA    : /api/v0/tfa/status/
+      RAW     : /api/v0/tfa/status/
+      CONTEXTO: ut("/api/v0/tfa/authorize-new-method/",t,{headers:Vs(e),...Ns}),pCt=async e=>await ce.get("/api/v0/tfa/status/",{headers:Vs(e),...Ns}),hCt=async e=>await ce.post("/api/v0/tfa/totp-setup/",{},{headers:Vs(e),...Ns}),mCt=async(e,t,r)=>await ce.put("/api/
+--------------------------------------------------------------------------------
+[103] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : e
+      RUTA    : /api/v0/tfa/totp-setup/
+      RAW     : /api/v0/tfa/totp-setup/
+      CONTEXTO: c e=>await ce.get("/api/v0/tfa/status/",{headers:Vs(e),...Ns}),hCt=async e=>await ce.post("/api/v0/tfa/totp-setup/",{},{headers:Vs(e),...Ns}),mCt=async(e,t,r)=>await ce.put("/api/v0/tfa/update/",{...t,tfa_method_id:e},{headers:Vs(r),...Ns}),gCt=async(e,t,
+--------------------------------------------------------------------------------
+[104] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : PUT
+      FUNCIÓN : mCt
+      RUTA    : /api/v0/tfa/update/
+      RAW     : /api/v0/tfa/update/
+      CONTEXTO: e.post("/api/v0/tfa/totp-setup/",{},{headers:Vs(e),...Ns}),mCt=async(e,t,r)=>await ce.put("/api/v0/tfa/update/",{...t,tfa_method_id:e},{headers:Vs(r),...Ns}),gCt=async(e,t,r)=>{const n={target_id:e};return r.verifyWithMethodId!=null&&(n.tfa_method_id=
+--------------------------------------------------------------------------------
+[105] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : an
+      RUTA    : /api/v0/users/
+      RAW     : /api/v0/users/
+      CONTEXTO: wait ce.get("/api/v0/users/spend-rate/",{headers:{Authorization:`Bearer ${e}`}})).data,an="/api/v0/users/",$ft=async(e,t,r,n)=>{await ce.post(`/api/v0/users/${e}/verify-email/`,{email:t,username:r},{headers:{Authorization:`Bearer ${n}`}})},Ift=as
+--------------------------------------------------------------------------------
+[106] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : POST
+      FUNCIÓN : E
+      RUTA    : /api/v0/users/
+      RAW     : /api/v0/users/
+      CONTEXTO: ptcha.execute(ry,{action:"submit"}).then(async k=>{try{var E=await this.handle_user_fetch("/api/v0/users/",{method:"POST",body:JSON.stringify({email:t,username:r,password:n,ssh_key:null,captcha:k,promo:this.state.promocode,host_only:a,gclid:i,rdt
+--------------------------------------------------------------------------------
+[107] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : Mft
+      RUTA    : /api/v0/users/${e}/machine-reports/
+      RAW     : `/api/v0/users/${e}/machine-reports/`
+      CONTEXTO: r||!n||a.includes(r)&&!i?e:kft(r,t,e,n),Mft=async(e,t)=>{const r=await ce.get(`/api/v0/users/${e}/machine-reports/`,{headers:{Authorization:`Bearer ${t}`}});return Array.isArray(r.data)?r.data:[]},Tft=async(e,t,r)=>{await ce.post(`/api/v0/users/${e}/machin
+--------------------------------------------------------------------------------
+[108] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : r
+      RUTA    : /api/v0/users/${e}/machine-reports/
+      RAW     : /api/v0/users/${e}/machine-reports/
+      CONTEXTO: =[],i=!1)=>!r||!n||a.includes(r)&&!i?e:kft(r,t,e,n),Mft=async(e,t)=>{const r=await ce.get(`/api/v0/users/${e}/machine-reports/`,{headers:{Authorization:`Bearer ${t}`}});return Array.isArray(r.data)?r.data:[]},Tft=async(e,t,r)=>{await ce.post(`/api/v0/users/${e}/machi
+--------------------------------------------------------------------------------
+[109] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : POST
+      FUNCIÓN : Tft
+      RUTA    : /api/v0/users/${e}/machine-reports/acknowledge/
+      RAW     : `/api/v0/users/${e}/machine-reports/acknowledge/`
+      CONTEXTO: return Array.isArray(r.data)?r.data:[]},Tft=async(e,t,r)=>{await ce.post(`/api/v0/users/${e}/machine-reports/acknowledge/`,{report_ids:t},{headers:{Authorization:`Bearer ${r}`}})},Lft=[408,429,500,502,503,504],Yce=async e=>{var t;try{const r=await ce.get("/api/v0/users/crisp-id
+--------------------------------------------------------------------------------
+[110] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : Aft
+      RUTA    : /api/v0/users/${e}/templates/null/
+      RAW     : `${an}${e}/templates/null/`
+      CONTEXTO: t(e,{promise:l,apiKey:t}),l}return s()},Aft=async(e,t)=>ce.get(`${an}${e}/templates/null/`,{headers:{"Content-Type":"application/json",Authorization:`Bearer ${t}`},withCredentials:!0}),Pft=async(e,t,r)=>{const n=r&&r.toString()?`?${r.toString()}`:"";return ce.get(`${an}${e}/templates
+--------------------------------------------------------------------------------
+[111] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : POST
+      FUNCIÓN : $ft
+      RUTA    : /api/v0/users/${e}/verify-email/
+      RAW     : `/api/v0/users/${e}/verify-email/`
+      CONTEXTO: arer ${e}`}})).data,an="/api/v0/users/",$ft=async(e,t,r,n)=>{await ce.post(`/api/v0/users/${e}/verify-email/`,{email:t,username:r},{headers:{Authorization:`Bearer ${n}`}})},Ift=async(e,t={},r)=>{const n=bF(t);return await ce.get(`${an}${e}/invoices/`,{params:n,headers:{A
+--------------------------------------------------------------------------------
+[112] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : PUT
+      FUNCIÓN : n
+      RUTA    : /api/v0/users/${this.state.user.id}/
+      RAW     : /api/v0/users/${this.state.user.id}/
+      CONTEXTO: "include"});this.resolve(r)}async edit_user(t={},r={}){var n=await this.handle_user_fetch(`/api/v0/users/${this.state.user.id}/`,{method:"PUT",body:JSON.stringify(t),headers:{"content-type":"application/json"},cache:"no-cache",credentials:"include"},r);this.resolve(n)
+--------------------------------------------------------------------------------
+[113] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : sgt
+      RUTA    : /api/v0/users/${t}/templates/popular/?query=${e}
+      RAW     : /api/v0/users/${t}/templates/popular/?query=${e}
+      CONTEXTO: eleteDiscordConnection:igt,getGithubEmail:ngt},sgt=async(e,t,r)=>{try{return await ce.get(`/api/v0/users/${t}/templates/popular/?query=${e}`,{headers:{Authorization:`Bearer ${r}`}})}catch(n){return console.error("Error fetching templates",n),[]}},lgt={searchPopularTemplates:sgt},
+--------------------------------------------------------------------------------
+[114] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : CONST/REF
+      FUNCIÓN : RS
+      RUTA    : /api/v0/users/cloud/
+      RAW     : /api/v0/users/cloud/
+      CONTEXTO: null?void 0:a.filter(i=>i.id!==e))}catch{r.invalidateQueries({queryKey:kh,exact:!1})}},RS="/api/v0/users/cloud/",vzt=e=>{switch(e.provider){case"b2":return{provider:"b2",type:"b2",key_id:e.keyID,application_key:e.applicationKey,user_given_name:e.name};
+--------------------------------------------------------------------------------
+[115] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : r
+      RUTA    : /api/v0/users/crisp-identity/
+      RAW     : /api/v0/users/crisp-identity/
+      CONTEXTO: arer ${r}`}})},Lft=[408,429,500,502,503,504],Yce=async e=>{var t;try{const r=await ce.get("/api/v0/users/crisp-identity/",{...e?{headers:{Authorization:`Bearer ${e}`}}:{},suppressGlobalErrorNotification:!0});return r.status===204||!r.data?{status:"none"}:{statu
+--------------------------------------------------------------------------------
+[116] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : r
+      RUTA    : /api/v0/users/current/
+      RAW     : /api/v0/users/current/
+      CONTEXTO: t||e1()}}return this.userFetchPromise=(async()=>{try{const r=await this.handle_user_fetch("/api/v0/users/current/",{credentials:"include",cache:"no-cache"},{silent:t});return this.redirect_unauth_user(r),r}catch(r){throw console.log(r),r}finally{this.use
+--------------------------------------------------------------------------------
+[117] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : PUT
+      FUNCIÓN : n
+      RUTA    : /api/v0/users/current/
+      RAW     : /api/v0/users/current/
+      CONTEXTO:  window.grecaptcha.execute(ry,{action:"submit"});if(a){var n=await this.handle_user_fetch("/api/v0/users/current/",{method:"PUT",body:JSON.stringify({username:t,password:r,captcha:a}),headers:{"content-type":"application/json"},cache:"no-cache",credentia
+--------------------------------------------------------------------------------
+[118] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : POST
+      FUNCIÓN : r
+      RUTA    : /api/v0/users/current/credit/
+      RAW     : /api/v0/users/current/credit/
+      CONTEXTO: d $${t.credit_amount} in credit`))}async add_credit(t){var r=await this.handle_user_fetch("/api/v0/users/current/credit/",{method:"POST",body:JSON.stringify(t),headers:{"content-type":"application/json"},cache:"no-cache",credentials:"include"});this.resolve(r)}
+--------------------------------------------------------------------------------
+[119] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : POST
+      FUNCIÓN : Nft
+      RUTA    : /api/v0/users/current/payment-bitpay/
+      RAW     : "/api/v0/users/current/payment-bitpay/"
+      CONTEXTO: ion:`Bearer ${t}`},withCredentials:!0}),Nft=async(e,t)=>ce.post("/api/v0/users/current/payment-bitpay/",{amount:e,currency:"USD",description:"Vast.ai Credits"},{headers:{"Content-Type":"application/json",Authorization:`Bearer ${t}`},withCredentials:!0}),Bft=async(e,t)=>await fetch(`${an}${e}/payment-methods/`,{headers:{"content-type":"application/json
+--------------------------------------------------------------------------------
+[120] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : POST
+      FUNCIÓN : Vft
+      RUTA    : /api/v0/users/current/payment-crypto-com/
+      RAW     : "/api/v0/users/current/payment-crypto-com/"
+      CONTEXTO: headers:{Authorization:`Bearer ${r}`}}),Vft=async(e,t)=>ce.post("/api/v0/users/current/payment-crypto-com/",{amount_cents:e*100,currency:"USD"},{headers:{"Content-Type":"application/json",Authorization:`Bearer ${t}`},withCredentials:!0}),Nft=async(e,t)=>ce.post("/api/v0/users/current/payment-bitpay/",{amount:e,currency:"USD",descriptio
+--------------------------------------------------------------------------------
+[121] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : r
+      RUTA    : /api/v0/users/root/
+      RAW     : /api/v0/users/root/
+      CONTEXTO: omise}async get_logged_in_user({silent:t=!1}={}){try{const r=await this.handle_user_fetch("/api/v0/users/root/",{credentials:"include",cache:"no-cache"},{silent:t,loggedInOnly:!0}),n=Mbt(r);if(!n)return;Te.update(a=>{a.loggedInUser=n})}catch(r){consol
+--------------------------------------------------------------------------------
+[122] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : e
+      RUTA    : /api/v0/users/spend-rate/
+      RAW     : /api/v0/users/spend-rate/
+      CONTEXTO: n===void 0||Lft.includes(n)?{status:"retry"}:{status:"none"}}},Rft=async e=>(await ce.get("/api/v0/users/spend-rate/",{headers:{Authorization:`Bearer ${e}`}})).data,an="/api/v0/users/",$ft=async(e,t,r,n)=>{await ce.post(`/api/v0/users/${e}/verify-email/`,{e
+--------------------------------------------------------------------------------
+[123] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : DELETE
+      FUNCIÓN : X2e
+      RUTA    : /api/v0/volumes/
+      RAW     : /api/v0/volumes/
+      CONTEXTO: :{Authorization:`Bearer ${e}`}}),X2e=({bearerToken:e,payload:t})=>ce({method:"delete",url:"/api/v0/volumes/",data:t,headers:{Authorization:`Bearer ${e}`}}),Q2e=({bearerToken:e,params:t,signal:r})=>ce({method:"post",url:"/api/v0/network_volumes/sear
+--------------------------------------------------------------------------------
+[124] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : J2e
+      RUTA    : /api/v0/volumes/
+      RAW     : /api/v0/volumes/
+      CONTEXTO: n:`Bearer ${e}`},signal:r}),J2e=({bearerToken:e,params:t,signal:r})=>ce({method:"get",url:"/api/v0/volumes/",params:t,headers:{Authorization:`Bearer ${e}`},signal:r}),SCt={createLocalVolume:_Ct,createLocalVolumeOffer:xCt,createNetworkVolume:Y2e,del
+--------------------------------------------------------------------------------
+[125] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : POST
+      FUNCIÓN : xCt
+      RUTA    : /api/v0/volumes/
+      RAW     : /api/v0/volumes/
+      CONTEXTO: rs:{Authorization:`Bearer ${e}`}}),xCt=({bearerToken:e,payload:t})=>ce({method:"post",url:"/api/v0/volumes/",data:t,headers:{Authorization:`Bearer ${e}`}}),Y2e=({bearerToken:e,payload:t})=>ce({method:"put",url:"/api/v0/network_volumes/",data:t,head
+--------------------------------------------------------------------------------
+[126] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : PUT
+      FUNCIÓN : _Ct
+      RUTA    : /api/v0/volumes/
+      RAW     : /api/v0/volumes/
+      CONTEXTO: Bearer ${t}`}})},wCt={tfaEmail:bCt},_Ct=({bearerToken:e,payload:t})=>ce({method:"put",url:"/api/v0/volumes/",data:t,headers:{Authorization:`Bearer ${e}`}}),xCt=({bearerToken:e,payload:t})=>ce({method:"post",url:"/api/v0/volumes/",data:t,headers:{Au
+--------------------------------------------------------------------------------
+[127] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : H8t
+      RUTA    : /api/v1/counts/
+      RAW     : /api/v1/counts/
+      CONTEXTO:  c=JSON.parse(l.state);a.replace(c)}})}}const H8t=({bearerToken:e})=>ce({method:"get",url:"/api/v1/counts/",headers:{Authorization:`Bearer ${e}`}}),V8t=async e=>await ce.get("/api/v0/stripe-connect-redirect/",{headers:{Authorization:`Bearer ${e}`}
+--------------------------------------------------------------------------------
+[128] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : POST
+      FUNCIÓN : amt
+      RUTA    : /api/v1/hubspot/contacts/
+      RAW     : /api/v1/hubspot/contacts/
+      CONTEXTO: mt={getSlaAskAllowed:tmt,getSlaBacktest:rmt},amt=({bearerToken:e})=>ce({method:"post",url:"/api/v1/hubspot/contacts/",headers:{Authorization:`Bearer ${e}`}}),D2e=({bearerToken:e,suppressGlobalErrorNotification:t=!1})=>ce({method:"post",url:"/api/v1/hubspot/
+--------------------------------------------------------------------------------
+[129] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : DELETE
+      FUNCIÓN : smt
+      RUTA    : /api/v1/hubspot/newsletters/
+      RAW     : /api/v1/hubspot/newsletters/
+      CONTEXTO: /",headers:{Authorization:`Bearer ${e}`}}),smt=({bearerToken:e})=>ce({method:"delete",url:"/api/v1/hubspot/newsletters/",headers:{Authorization:`Bearer ${e}`}}),lmt=({bearerToken:e})=>ce({method:"get",url:"/api/v1/hubspot/subscriptions/marketing/",headers:{Aut
+--------------------------------------------------------------------------------
+[130] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : cmt
+      RUTA    : /api/v1/hubspot/newsletters/
+      RAW     : /api/v1/hubspot/newsletters/
+      CONTEXTO: ing/",headers:{Authorization:`Bearer ${e}`}}),cmt=({bearerToken:e})=>ce({method:"get",url:"/api/v1/hubspot/newsletters/",headers:{Authorization:`Bearer ${e}`}}),umt={createContact:amt,createMarketingSubscription:D2e,createNewsletterSubscription:imt,deleteMarke
+--------------------------------------------------------------------------------
+[131] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : POST
+      FUNCIÓN : imt
+      RUTA    : /api/v1/hubspot/newsletters/
+      RAW     : /api/v1/hubspot/newsletters/
+      CONTEXTO: r ${e}`},suppressGlobalErrorNotification:t}),imt=({bearerToken:e})=>ce({method:"post",url:"/api/v1/hubspot/newsletters/",headers:{Authorization:`Bearer ${e}`}}),omt=({bearerToken:e})=>ce({method:"delete",url:"/api/v1/hubspot/subscriptions/marketing/",headers:{
+--------------------------------------------------------------------------------
+[132] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : DELETE
+      FUNCIÓN : omt
+      RUTA    : /api/v1/hubspot/subscriptions/marketing/
+      RAW     : /api/v1/hubspot/subscriptions/marketing/
+      CONTEXTO: /",headers:{Authorization:`Bearer ${e}`}}),omt=({bearerToken:e})=>ce({method:"delete",url:"/api/v1/hubspot/subscriptions/marketing/",headers:{Authorization:`Bearer ${e}`}}),smt=({bearerToken:e})=>ce({method:"delete",url:"/api/v1/hubspot/newsletters/",headers:{Authorizatio
+--------------------------------------------------------------------------------
+[133] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : lmt
+      RUTA    : /api/v1/hubspot/subscriptions/marketing/
+      RAW     : /api/v1/hubspot/subscriptions/marketing/
+      CONTEXTO: ers/",headers:{Authorization:`Bearer ${e}`}}),lmt=({bearerToken:e})=>ce({method:"get",url:"/api/v1/hubspot/subscriptions/marketing/",headers:{Authorization:`Bearer ${e}`}}),cmt=({bearerToken:e})=>ce({method:"get",url:"/api/v1/hubspot/newsletters/",headers:{Authorization:`
+--------------------------------------------------------------------------------
+[134] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : POST
+      FUNCIÓN : t
+      RUTA    : /api/v1/hubspot/subscriptions/marketing/
+      RAW     : /api/v1/hubspot/subscriptions/marketing/
+      CONTEXTO: {e}`}}),D2e=({bearerToken:e,suppressGlobalErrorNotification:t=!1})=>ce({method:"post",url:"/api/v1/hubspot/subscriptions/marketing/",headers:{Authorization:`Bearer ${e}`},suppressGlobalErrorNotification:t}),imt=({bearerToken:e})=>ce({method:"post",url:"/api/v1/hubspot/new
+--------------------------------------------------------------------------------
+[135] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : hmt
+      RUTA    : /api/v1/instances/
+      RAW     : /api/v1/instances/
+      CONTEXTO: t={createDirectoryListing:dmt,getDirectoryListingRequest:fmt},ti="/api/v0/instances/",hmt="/api/v1/instances/",mmt=async(e,t)=>{var n;const r=await ce.get(`${ti}/${e}/`,{withCredentials:!0,headers:{Authorization:`Bearer ${t}`}});return(n=r==null?void
+--------------------------------------------------------------------------------
+[136] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : POST
+      FUNCIÓN : W2e
+      RUTA    : /api/v1/template/
+      RAW     : /api/v1/template/
+      CONTEXTO: unt_created",dir:"desc"}],r.select_filters={};break}return r},q2e="/api/v0/template/",W2e="/api/v1/template/",eCt=async(e,t)=>(await ce.post(`${q2e}`,e,{headers:{"Content-Type":"application/json",Authorization:`Bearer ${t}`}})).data,tCt=async(e,t)=>
+--------------------------------------------------------------------------------
+[137] ARCHIVO : index-BuNixwUr_d11e6e082c.js
+      MÉTODO  : GET
+      FUNCIÓN : QF
+      RUTA    : /api/v1/templates/
+      RAW     : /api/v1/templates/
+      CONTEXTO: ancelCopy:Aht,cancelSync:Pht,getCopySize:Dht,transferCredit:Hht},Nht="/api/v0/docker/",QF="/api/v1/templates/",Bht=async(e,t)=>await ce.get(`${Nht}tags/?repo=${e}`,{headers:{Authorization:`Bearer ${t}`}}),jht=async(e,t,r,n={})=>(await ce.post(`${QF}f
+--------------------------------------------------------------------------------
+[138] ARCHIVO : initial-vendor-DEeHCjNr_904af047e6.js
+      MÉTODO  : CONST/REF
+      FUNCIÓN : host
+      RUTA    : /api/v3
+      RAW     : /api/v3
+      CONTEXTO: [0]}else i.branch=`master`}return i.apiHost=i.host===`github.com`?`api.github.com`:i.host+`/api/v3`,i.tarball_url=`https://`+i.apiHost+`/repos/`+i.user+`/`+i.repo+`/tarball/`+i.branch,i.clone_url=`https://`+i.host+`/`+i.user+`/`+i.repo,i.b
+--------------------------------------------------------------------------------

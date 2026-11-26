@@ -1,0 +1,10 @@
+raw/
+*.har
+docs/*.json
+__pycache__/
+.env
+frontend_js/
+backend/.venv/
+backend/*.db
+frontend/node_modules/
+frontend/dist/
