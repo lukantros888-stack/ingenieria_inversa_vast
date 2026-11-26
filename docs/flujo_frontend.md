@@ -1,6 +1,6 @@
 # Arquitectura del Frontend, Gestión de Estado y Secuencia de Arranque (`flujo_frontend.md`)
 
-Este documento describe en detalle cómo está construido el frontend de **Vast.ai** a partir de la inspección de los **129 módulos JavaScript** extraídos en `frontend_js/` y la correlación con las trazas temporales de [endpoints_completos.json](file:///c:/Users/sfern.DESKTOP-KQTCCVI/Desktop/Ingenieria_inversa_vast/docs/endpoints_completos.json).
+Este documento describe en detalle cómo está construido el frontend de **Vast.ai** a partir de la inspección de los **129 módulos JavaScript** extraídos en `frontend_js/` y la correlación con las trazas temporales de `docs/endpoints_completos.json`.
 
 ---
 

@@ -23,16 +23,16 @@ Antes de construir ComputeGrid, el proyecto relevó la estructura real de una pl
 
 ```mermaid
 flowchart LR
-    subgraph Frontend["Frontend SPA (frontend/) — Puerto 5173"]
+    subgraph Frontend["Frontend SPA (frontend/)"]
         UI["React 18 + TypeScript + Tailwind CSS v3"]
         Views["Marketplace · Mis Instancias · Host · Facturación"]
         Modals["LaunchModal (Plantillas + NVMe) · InstanceLogsModal (Terminal / nvidia-smi)"]
-        Client["API Client (fetch + Bearer Token + Vite Proxy /api)"]
+        Client["API Client (fetch + Bearer Token)"]
         UI --> Views --> Modals --> Client
     end
 
     subgraph Backend["Backend REST (backend/) — Puerto 8000"]
-        API["FastAPI + Pydantic v2"]
+        API["FastAPI + Pydantic v2 + Static SPA"]
         Auth["Autenticación scrypt + Bearer 64-hex"]
         Logs["Simulador de Consola & nvidia-smi (logs_sim.py)"]
         Billing["Simulador de Facturación Background Task (cada 60s)"]
@@ -68,6 +68,8 @@ flowchart LR
 - **Facturación y Simulador en Segundo Plano ([backend/billing.py](backend/billing.py)):**
   - Tarea asíncrona en el `lifespan` de FastAPI que cada **60 segundos** descuenta `dph_total / 60` del saldo de los usuarios con instancias `running`, acredita ganancias a las máquinas Host y detiene automáticamente las instancias si el saldo llega a `$0.00`.
   - `GET /api/v1/billing/transactions`, `POST /api/v1/billing/topup` (`+$10`, `+$25`, `+$50`) y `POST /api/v1/billing/tick`.
+- **Modo Unificado Single-Port:**
+  - Si existe el bundle de producción `frontend/dist`, FastAPI monta `/assets` y sirve `index.html` directamente en `http://127.0.0.1:8000` sin interferir con `/api/*` ni `/docs`.
 
 ### Frontend (`frontend/`)
 - Barra lateral de navegación dark con saldo en vivo y tasa de gasto activa.
@@ -83,70 +85,85 @@ flowchart LR
 ```text
 Ingenieria_inversa_vast/
 ├── backend/
+│   ├── Dockerfile         # Imagen Python 3.12-slim para despliegue contenedorizado
 │   ├── __init__.py
 │   ├── auth.py            # Hashing scrypt y autenticación Bearer
 │   ├── billing.py         # Simulador de facturación en segundo plano (60s)
 │   ├── database.py        # Engine SQLite y migraciones automáticas
 │   ├── logs_sim.py        # Generador de logs de consola y nvidia-smi
-│   ├── main.py            # API FastAPI y endpoints /api/v1/*
+│   ├── main.py            # API FastAPI (/api/v1/*) + servidor estático SPA
 │   ├── models.py          # Modelos SQLAlchemy (User, Machine, Offer, Template, Instance, BillingTransaction)
 │   ├── requirements.txt
 │   ├── schemas.py         # Validación Pydantic v2
 │   ├── seed.py            # Carga inicial de 15 ofertas, 4 plantillas y usuarios demo
 │   └── test_api.py        # Suite de pruebas de integración
 ├── frontend/
+│   ├── Dockerfile         # Build multi-etapa Node 20 -> Nginx 1.27 Alpine
+│   ├── nginx.conf         # Configuración SPA + proxy inverso /api/ -> backend:8000
 │   ├── package.json
-│   ├── vite.config.ts     # Proxy /api -> http://127.0.0.1:8000
+│   ├── vite.config.ts     # Proxy de desarrollo /api -> http://127.0.0.1:8000
 │   └── src/
 │       ├── api/client.ts
 │       ├── types/api.ts
 │       ├── App.tsx
 │       └── components/    # Sidebar, AuthModal, MarketplaceView, LaunchModal, InstancesView, InstanceLogsModal, HostMachinesView, BillingView
-├── docs/                  # Documentación técnica y OpenAPI generados del análisis HAR/JS
+├── docs/                  # Documentación técnica, OpenAPI e instructivo de ejecución
 ├── scripts/               # Scripts de extracción y análisis de tráfico HAR/JS
+├── docker-compose.yml     # Orquestación Backend (:8000) + Frontend Nginx (:5173) + volumen SQLite
+├── iniciar.ps1            # Lanzador automático de 1 clic para Windows (unificado o dev)
 └── README.md
 ```
 
 ---
 
-## 5. Instrucciones para Levantar el Proyecto Localmente
+## 5. Instrucciones para Levantar el Proyecto
 
-### Requisitos Previos
-- **Python 3.11+** (probado en Python `3.13.2`)
-- **Node.js 18+** y **npm 9+** (probado en Node `v18.16.1`)
+Consultá también la guía detallada en [docs/instructivo_ejecucion.md](docs/instructivo_ejecucion.md).
 
-### Paso 1: Configurar y levantar el Backend (Terminal 1)
+### Opción A — Lanzador de 1 Clic en Windows (Sin Docker, Recomendado)
 
 ```powershell
-# 1. Crear entorno virtual aislado dentro de backend/
-python -m venv backend\.venv
+# Levanta Frontend + Backend unificados en http://127.0.0.1:8000 y abre el navegador
+.\iniciar.ps1
 
-# 2. Instalar dependencias
-backend\.venv\Scripts\pip.exe install -r backend\requirements.txt
+# O si ExecutionPolicy restringe scripts locales:
+powershell -ExecutionPolicy Bypass -File .\iniciar.ps1
 
-# 3. Poblar la base de datos SQLite con las 15 ofertas y 4 plantillas Docker
-backend\.venv\Scripts\python.exe backend\seed.py --reset
-
-# 4. Iniciar el servidor FastAPI + simulador de facturación (puerto 8000)
-backend\.venv\Scripts\python.exe -m uvicorn backend.main:app --reload --port 8000
+# Para abrir modo desarrollo en 2 ventanas con Hot-Reload (:8000 + :5173):
+.\iniciar.ps1 -Modo dev
 ```
 
-> La documentación interactiva Swagger de la API quedará disponible en `http://127.0.0.1:8000/docs`.
-
-### Paso 2: Configurar y levantar el Frontend (Terminal 2)
+### Opción B — Con Docker Compose (Entrega / Multiplataforma)
 
 ```powershell
+docker compose up --build
+```
+- **Frontend Web (Nginx):** `http://localhost:5173`
+- **Swagger UI (FastAPI):** `http://localhost:8000/docs`
+
+### Opción C — Manual Paso a Paso en 2 Terminales
+
+**Requisitos:** Python `3.11+` y Node.js `18+`.
+
+```powershell
+# Terminal 1 — Backend
+python -m venv backend\.venv
+backend\.venv\Scripts\pip.exe install -r backend\requirements.txt
+backend\.venv\Scripts\python.exe backend\seed.py --reset
+backend\.venv\Scripts\python.exe -m uvicorn backend.main:app --reload --host 127.0.0.1 --port 8000
+```
+
+```powershell
+# Terminal 2 — Frontend
 cd frontend
 npm install
 npm run dev
 ```
 
-Abrí tu navegador en `http://localhost:5173`. Vite redirigirá automáticamente todas las peticiones `/api/*` hacia el backend en el puerto `8000`.
-
-### Paso 3: Ejecutar Pruebas y Build (Opcional)
+### Pruebas Automatizadas y Build
 
 ```powershell
-# Suite de pruebas automatizadas del backend
+# Suite de pruebas de integración del backend
 backend\.venv\Scripts\python.exe backend\test_api.py
 
 # Verificación de tipos TypeScript y build de producción del frontend

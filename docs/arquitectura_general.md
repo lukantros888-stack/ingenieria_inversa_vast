@@ -1,8 +1,8 @@
 # Arquitectura General y Mapa de Módulos de Vast.ai
 
 Este documento detalla la arquitectura completa de la aplicación **Vast.ai**, reconstruida a partir del cruce entre:
-1. El tráfico real capturado y sanitizado en [endpoints_completos.json](file:///c:/Users/sfern.DESKTOP-KQTCCVI/Desktop/Ingenieria_inversa_vast/docs/endpoints_completos.json) (746 peticiones filtradas, 85 endpoints únicos totales, 45 propios de `*.vast.ai`).
-2. La extracción estática con expresiones regulares sobre los **129 archivos JavaScript** en `frontend_js/`, procesada por [buscar_rutas_js.py](file:///c:/Users/sfern.DESKTOP-KQTCCVI/Desktop/Ingenieria_inversa_vast/scripts/buscar_rutas_js.py) y volcada en [rutas_extraidas_js.txt](file:///c:/Users/sfern.DESKTOP-KQTCCVI/Desktop/Ingenieria_inversa_vast/docs/rutas_extraidas_js.txt) (donde se detectaron **28 constantes base**, **26 módulos de servicio en `Be.vast`** y **más de 130 rutas de API**, incluyendo aquellas que no fueron invocadas durante la navegación de la captura HAR).
+1. El tráfico real capturado y sanitizado en `docs/endpoints_completos.json` (746 peticiones filtradas, 85 endpoints únicos totales, 45 propios de `*.vast.ai`).
+2. La extracción estática con expresiones regulares sobre los **129 archivos JavaScript** en `frontend_js/`, procesada por [buscar_rutas_js.py](../scripts/buscar_rutas_js.py) y volcada en [rutas_extraidas_js.txt](./rutas_extraidas_js.txt) (donde se detectaron **28 constantes base**, **26 módulos de servicio en `Be.vast`** y **más de 130 rutas de API**, incluyendo aquellas que no fueron invocadas durante la navegación de la captura HAR).
 
 ---
 

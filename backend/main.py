@@ -12,6 +12,8 @@ if str(ROOT_DIR) not in sys.path:
 
 from fastapi import Depends, FastAPI, HTTPException, Query, status
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from sqlalchemy import or_
 from sqlalchemy.orm import Session, joinedload
 
@@ -218,6 +220,8 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:5173",
         "http://127.0.0.1:5173",
+        "http://localhost:8000",
+        "http://127.0.0.1:8000",
         "http://localhost:3000",
         "http://127.0.0.1:3000",
     ],
@@ -833,3 +837,33 @@ def trigger_billing_tick(
     """Permite ejecutar manualmente un ciclo de 60s de facturación para demostraciones."""
     summary = run_billing_tick(db)
     return {"success": True, **summary}
+
+
+# ==============================================================================
+# MODO UNIFICADO: SERVIR SPA COMPILADA (frontend/dist) DESDE FASTAPI
+# ==============================================================================
+FRONTEND_DIST_DIR = (ROOT_DIR / "frontend" / "dist").resolve()
+
+if (FRONTEND_DIST_DIR / "assets").is_dir():
+    app.mount(
+        "/assets",
+        StaticFiles(directory=str(FRONTEND_DIST_DIR / "assets")),
+        name="frontend-assets",
+    )
+
+
+if (FRONTEND_DIST_DIR / "index.html").is_file():
+    @app.get("/", include_in_schema=False)
+    def serve_spa_root():
+        return FileResponse(str(FRONTEND_DIST_DIR / "index.html"))
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    def serve_spa_fallback(full_path: str):
+        if full_path.startswith(("api/", "docs", "redoc", "openapi.json")):
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Ruta no encontrada")
+
+        candidate = (FRONTEND_DIST_DIR / full_path).resolve()
+        if candidate.is_relative_to(FRONTEND_DIST_DIR) and candidate.is_file():
+            return FileResponse(str(candidate))
+
+        return FileResponse(str(FRONTEND_DIST_DIR / "index.html"))

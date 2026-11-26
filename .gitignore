@@ -2,9 +2,17 @@ raw/
 *.har
 docs/*.json
 __pycache__/
+*.pyc
+*.pyo
 .env
+.env.*
 frontend_js/
 backend/.venv/
 backend/*.db
+backend/*.db-journal
+backend/*.db-wal
+backend/*.db-shm
 frontend/node_modules/
 frontend/dist/
+*.tsbuildinfo
+*.log
